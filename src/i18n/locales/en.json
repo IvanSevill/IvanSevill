@@ -10,7 +10,7 @@
   "hero": {
     "greeting": "HELLO, I'M",
     "role": "I'm a Software Engineering student building developer tools, web applications, and personal infrastructure.",
-    "viewWork": "View My Work",
+    "viewWork": "Explore case studies",
     "contactMe": "Contact Me",
     "bootLine": {
       "morning": "// morning coffee?",
@@ -18,6 +18,11 @@
       "evening": "// evening session active",
       "night": "// night mode engaged"
     }
+  },
+  "workPreview": {
+    "title": "Work, up close",
+    "intro": "Three cases in developer tools, web apps, and API integration.",
+    "allProjects": "See all projects"
   },
   "about": {
     "title": "About Me",

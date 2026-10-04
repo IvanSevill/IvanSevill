@@ -10,7 +10,7 @@
   "hero": {
     "greeting": "HOLA, SOY",
     "role": "Estudio Ingeniería del Software y desarrollo herramientas para programadores, aplicaciones web e infraestructura personal.",
-    "viewWork": "Ver Mi Trabajo",
+    "viewWork": "Explorar casos de estudio",
     "contactMe": "Contáctame",
     "bootLine": {
       "morning": "// ¿un café mañanero?",
@@ -18,6 +18,11 @@
       "evening": "// sesión de tarde activa",
       "night": "// modo nocturno activado"
     }
+  },
+  "workPreview": {
+    "title": "El trabajo, de cerca",
+    "intro": "Tres casos de herramientas de desarrollo, aplicaciones web e integración de APIs.",
+    "allProjects": "Ver todos los proyectos"
   },
   "about": {
     "title": "Sobre Mí",

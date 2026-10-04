@@ -75,6 +75,9 @@ export default function Projects() {
                     {project.stack.slice(0, 5).map((technology) => <li key={technology}>{technology}</li>)}
                   </ul>
                   <div className="project-card-links">
+                    <Link className="project-case-study-link" to={projectPath(project.slug)} onClick={(event) => openProject(event, rawProject)} aria-label={`${t('projects.caseStudy')} · ${project.name}`}>
+                      {t('projects.caseStudy')} <span aria-hidden="true">→</span>
+                    </Link>
                     {project.links.github && (
                       <a href={project.links.github} target="_blank" rel="noreferrer" aria-label={`${spanish ? 'Código fuente de' : 'Source code for'} ${project.name}`}>
                         <Github size={17} aria-hidden="true" /> {spanish ? 'Código' : 'Source'}

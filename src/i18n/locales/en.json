@@ -9,7 +9,7 @@
   },
   "hero": {
     "greeting": "HELLO, I'M",
-    "role": "I consider myself a passionate Software Engineering student and aspiring Full-Stack developer focused on cloud development.",
+    "role": "I'm a Software Engineering student building developer tools, web applications, and personal infrastructure.",
     "viewWork": "View My Work",
     "contactMe": "Contact Me",
     "bootLine": {
@@ -41,13 +41,23 @@
   },
   "education": {
     "title": "Education & Certifications",
-    "degree": "Degree in Software Engineering",
+    "degree": "Software Engineering degree (in progress)",
     "bachelor": "Bachelor (Pre-university exams preparation)",
+    "university": "University of Seville",
+    "school": "I.E.S. López de Arenas",
+    "degreePeriod": "2023 – present",
+    "degreeField": "Field of study: Information and Communication Technologies",
+    "degreeFocus": "Focus on software development and engineering principles",
+    "bachelorDetail": "Pre-university preparation focused on technical sciences.",
+    "dataScience": "Introduction to Data Science",
+    "networks": "CCNA: Introduction to Networks",
+    "computerSecurity": "Computer Security",
     "education": "Education",
     "certifications": "Certifications"
   },
   "projects": {
-    "title": "Featured Projects"
+    "title": "Featured Projects",
+    "caseStudy": "Read case study"
   },
   "timeMode": {
     "change": "Change color mode",

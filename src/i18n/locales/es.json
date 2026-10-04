@@ -3,13 +3,13 @@
     "home": "Inicio",
     "about": "Información",
     "experience": "Experiencia",
-    "education": "Certificaciones",
+    "education": "Formación",
     "projects": "Proyectos",
     "contact": "Contacto"
   },
   "hero": {
     "greeting": "HOLA, SOY",
-    "role": "Me considero un estudiante apasionado de Ingeniería de Software y aspirante a desarrollador Full-Stack enfocado en el desarrollo en la nube.",
+    "role": "Estudio Ingeniería del Software y desarrollo herramientas para programadores, aplicaciones web e infraestructura personal.",
     "viewWork": "Ver Mi Trabajo",
     "contactMe": "Contáctame",
     "bootLine": {
@@ -41,13 +41,23 @@
   },
   "education": {
     "title": "Educación y Certificaciones",
-    "degree": "Grado en Ingeniería del Software",
+    "degree": "Grado en Ingeniería del Software (en curso)",
     "bachelor": "Bachillerato (Preparación EBAU)",
+    "university": "Universidad de Sevilla",
+    "school": "I.E.S. López de Arenas",
+    "degreePeriod": "2023 – actualidad",
+    "degreeField": "Área de estudio: Tecnologías de la Información y la Comunicación",
+    "degreeFocus": "Enfoque en desarrollo de software y principios de ingeniería",
+    "bachelorDetail": "Preparación preuniversitaria centrada en ciencias técnicas.",
+    "dataScience": "Introducción a la ciencia de datos",
+    "networks": "CCNA: Introducción a las redes",
+    "computerSecurity": "Seguridad informática",
     "education": "Educación",
     "certifications": "Certificaciones"
   },
   "projects": {
-    "title": "Proyectos Destacados"
+    "title": "Proyectos Destacados",
+    "caseStudy": "Ver caso de estudio"
   },
   "timeMode": {
     "change": "Cambiar modo de color",

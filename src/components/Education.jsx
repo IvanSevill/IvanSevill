@@ -9,34 +9,34 @@ const Education = () => {
     const education = [
         {
             degree: t('education.degree'),
-            institution: "University of Seville",
-            period: "2023 – Current",
+            institution: t('education.university'),
+            period: t('education.degreePeriod'),
             details: [
-                "Field of study: Information and Communication Technologies",
-                "Focus on Software Development and Engineering Principles"
+                t('education.degreeField'),
+                t('education.degreeFocus')
             ]
         },
         {
             degree: t('education.bachelor'),
-            institution: "I.E.S. Lopez de Arenas",
+            institution: t('education.school'),
             period: "2021 – 2023",
-            details: ["Pre-university preparation with focus on technical sciences."]
+            details: [t('education.bachelorDetail')]
         }
     ];
 
     const certifications = [
         {
-            title: "Introduction to Data Science",
+            title: t('education.dataScience'),
             issuer: "Cisco Networking Academy",
             date: "27/12/2025"
         },
         {
-            title: "CCNA: Introduction to Networks",
+            title: t('education.networks'),
             issuer: "Cisco Networking Academy",
             date: "29/12/2025"
         },
         {
-            title: "Computer Security",
+            title: t('education.computerSecurity'),
             issuer: "Cisco Networking Academy",
             date: "29/12/2025"
         }

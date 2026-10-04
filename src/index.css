@@ -2038,13 +2038,13 @@ section[id] {
 
   .hero-section__portrait {
     --hero-image-shift-x: 8%;
-    --hero-image-shift-y: -10%;
+    --hero-image-shift-y: -18%;
     --hero-image-scale: 1.2;
     object-position: 56% 55%;
   }
 
   .hero-section__shade {
-    background: linear-gradient(0deg, #05050a 2%, rgba(5, 5, 10, 0.94) 30%, rgba(5, 5, 10, 0.15) 80%);
+    background: linear-gradient(0deg, #05050a 2%, rgba(5, 5, 10, 0.98) 34%, rgba(5, 5, 10, 0.78) 57%, rgba(5, 5, 10, 0.15) 85%);
   }
 
   .hero-section__grid {
@@ -2174,5 +2174,31 @@ section[id] {
 
   .architecture-panel {
     gap: 1.25rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .contact-email-row {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 0.5rem 1rem;
+  }
+
+  .contact-email-row__details {
+    display: contents;
+  }
+
+  .contact-email-row__details h4 {
+    align-self: center;
+  }
+
+  .contact-email {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-section__boot {
+    max-width: 20ch;
   }
 }

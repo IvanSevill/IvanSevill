@@ -31,14 +31,14 @@ const Contact = () => {
                     >
                         <h3 className="text-2xl font-bold mb-6">{t('contact.info.title')}</h3>
 
-                        <div className="flex items-center gap-4">
+                        <div className="contact-email-row flex items-center gap-4">
                             <div className="p-3 bg-blue-500/20 rounded-full text-blue-400">
                                 <Mail size={24} />
                             </div>
-                            <div className="min-w-0">
+                            <div className="contact-email-row__details min-w-0">
                                 <h4 className="font-semibold text-gray-300">{t('contact.info.email')}</h4>
                                 <a href="mailto:ivansevillano2005@gmail.com" className="contact-email hover:text-[var(--accent-primary)] transition-colors">
-                                    ivansevillano2005@gmail.com
+                                    ivansevillano2005<wbr />@gmail.com
                                 </a>
                             </div>
                         </div>

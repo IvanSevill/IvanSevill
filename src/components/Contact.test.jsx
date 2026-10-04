@@ -25,7 +25,8 @@ describe('contact email on narrow screens', () => {
     const markup = renderToStaticMarkup(<Contact />)
 
     expect(markup).toMatch(/class="grid grid-cols-1 md:grid-cols-2[^"]*"/)
-    expect(markup).toMatch(/class="min-w-0"><h4[^>]*>[^<]+<\/h4><a href="mailto:ivansevillano2005@gmail\.com" class="contact-email[^"]*">ivansevillano2005@gmail\.com<\/a>/)
+    expect(markup).toMatch(/class="contact-email-row__details min-w-0"><h4[^>]*>[^<]+<\/h4><a href="mailto:ivansevillano2005@gmail\.com" class="contact-email[^"]*">ivansevillano2005<wbr\/>@gmail\.com<\/a>/)
+    expect(markup.replace(/<wbr\s*\/>/g, '')).toContain('ivansevillano2005@gmail.com</a>')
     expect(markup).toContain('href="mailto:ivansevillano2005@gmail.com"')
   })
 })

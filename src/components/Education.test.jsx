@@ -35,4 +35,15 @@ describe('education in both languages', () => {
     expect(es.navbar.education).toBe('Formación')
     expect(en.navbar.education).toBe('Education')
   })
+
+  it.each(['en', 'es'])('allows education and certification dates to wrap at narrow widths in %s', (language) => {
+    locale.language = language
+    const markup = renderToStaticMarkup(<Education />)
+
+    expect(markup).toMatch(/class="grid grid-cols-1 md:grid-cols-2 gap-8"/)
+    expect(markup).toMatch(/class="flex flex-wrap justify-between items-start gap-2 mb-2"/)
+    expect(markup).toMatch(/class="card py-4 px-6 flex flex-wrap items-center justify-between gap-2 /)
+    expect(markup).toContain('Cisco Networking Academy')
+    expect(markup).toContain('27/12/2025')
+  })
 })

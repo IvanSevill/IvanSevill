@@ -55,7 +55,7 @@ const Education = () => {
                     <div className="w-20 h-1 bg-[var(--accent-primary)] mx-auto rounded-full"></div>
                 </Motion.div>
 
-                <div className="grid md:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     {/* Education Column */}
                     <div>
                         <h3 className="text-2xl font-bold mb-8 flex items-center gap-3">
@@ -71,7 +71,7 @@ const Education = () => {
                                     transition={{ delay: index * 0.1 }}
                                     className="card group hover:border-[var(--accent-primary)]"
                                 >
-                                    <div className="flex justify-between items-start mb-2">
+                                    <div className="flex flex-wrap justify-between items-start gap-2 mb-2">
                                         <h4 className="text-xl font-bold group-hover:text-[var(--accent-primary)] transition-colors">{edu.degree}</h4>
                                         <span className="text-xs bg-white/10 px-2 py-1 rounded text-nowrap ml-2">{edu.period}</span>
                                     </div>
@@ -99,9 +99,9 @@ const Education = () => {
                                     whileInView={{ opacity: 1, x: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: index * 0.1 }}
-                                    className="card py-4 px-6 flex items-center justify-between hover:bg-white/5 transition-colors"
+                                    className="card py-4 px-6 flex flex-wrap items-center justify-between gap-2 hover:bg-white/5 transition-colors"
                                 >
-                                    <div>
+                                    <div className="min-w-0">
                                         <h4 className="font-bold text-lg mb-1">{cert.title}</h4>
                                         <p className="text-sm text-gray-400">{cert.issuer}</p>
                                     </div>

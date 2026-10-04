@@ -22,12 +22,12 @@ const Contact = () => {
                     </p>
                 </Motion.div>
 
-                <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-4xl mx-auto">
                     <Motion.div
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        className="card space-y-8"
+                        className="card min-w-0 space-y-8"
                     >
                         <h3 className="text-2xl font-bold mb-6">{t('contact.info.title')}</h3>
 
@@ -35,9 +35,9 @@ const Contact = () => {
                             <div className="p-3 bg-blue-500/20 rounded-full text-blue-400">
                                 <Mail size={24} />
                             </div>
-                            <div>
+                            <div className="min-w-0">
                                 <h4 className="font-semibold text-gray-300">{t('contact.info.email')}</h4>
-                                <a href="mailto:ivansevillano2005@gmail.com" className="hover:text-[var(--accent-primary)] transition-colors">
+                                <a href="mailto:ivansevillano2005@gmail.com" className="contact-email hover:text-[var(--accent-primary)] transition-colors">
                                     ivansevillano2005@gmail.com
                                 </a>
                             </div>
@@ -61,7 +61,7 @@ const Contact = () => {
                         initial={{ opacity: 0, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        className="flex flex-col justify-center space-y-6"
+                        className="flex min-w-0 flex-col justify-center space-y-6"
                     >
                         <div className="card text-center p-8 hover:border-[var(--accent-primary)] group">
                             <h3 className="text-2xl font-bold mb-4">{t('contact.connect')}</h3>

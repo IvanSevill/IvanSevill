@@ -300,6 +300,10 @@ section[id] {
   box-shadow: 0 0 0 1px var(--accent-primary), 0 8px 24px -8px var(--accent-glow);
 }
 
+.contact-email {
+  overflow-wrap: anywhere;
+}
+
 .gradient-text {
   background: linear-gradient(to right, var(--accent-primary) 20%, var(--accent-complement));
   -webkit-background-clip: text;

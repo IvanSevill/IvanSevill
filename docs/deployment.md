@@ -1,61 +1,45 @@
-# Deploy the portfolio from a release tag
+# Release and deploy the portfolio
 
-Pushing a semantic-version tag such as `v1.2.3` deploys that exact commit through Dokploy, only after deployment-script tests, application tests, lint, and the production build pass. The tag must point to the current `main` tip. Dokploy autodeploy-on-push is intentionally OFF: production changes only on tags.
+Production deploys through Dokploy autodeploy. Pushing a semantic-version tag such as `v1.2.3` makes GitHub send a `push` event to Dokploy through the GitHub App webhook (`https://webhook.ivansevill.com/api/deploy/github`). Dokploy then clones `main` with `git clone --depth 1` and builds the repository `Dockerfile` with no build arguments.
+
+The GitHub Action in `.github/workflows/deploy.yml` (`Release check`) is only a check. It does **not** deploy and does **not** gate the deploy: Dokploy deploys the tag even if the check fails.
 
 ## Release path
 
-1. Push the approved commit to `main` and wait for CI to pass.
-2. Create an annotated semantic-version tag on that exact commit.
-3. Push the tag.
-4. Follow the `Deploy production tag` workflow and verify the production environment URL.
+Dokploy builds the tip of `main`, so tags must be created on the tip of `main`.
+
+1. Merge the approved change to `main` and wait for CI to pass.
+2. Update your local `main` to that exact tip.
+3. Run `npm version patch` (or `minor` / `major`). It bumps `package.json` and `package-lock.json`, commits, and creates the tag `vX.Y.Z`.
+4. Push the commit and the tag together.
+5. Verify `https://ivansevill.com`: the footer shows the new version.
 
 ```bash
 git switch main
 git pull --ff-only
-git tag -a v1.2.3 -m "Release v1.2.3"
-git push origin v1.2.3
+npm version patch
+git push --follow-tags
 ```
 
-## How the deploy works
+`npm version` creates an annotated tag when run in a normal git repository, so `--follow-tags` pushes it with the version commit.
 
-The `deploy` job:
+## Where the version comes from
 
-1. Joins the tailnet as an ephemeral `tag:ci` node and pings the VPS.
-2. Reaches the private Dokploy API at `http://dokploy.ivansevill.internal` via `curl --connect-to` against the VPS Tailscale address (no DNS needed).
-3. Calls `application.saveEnvironment` to set the Docker build args `VERSION=<tag>`, `VCS_REF=<full sha>` and `SOURCE_URL`.
-4. Calls `application.deploy`; Dokploy builds the repository `Dockerfile` from `main` and serves it through the Cloudflare Tunnel.
-5. Polls `https://ivansevill.com` for up to 15 minutes until the JavaScript bundle contains the full release SHA (the build bakes `VITE_APP_COMMIT` into the footer commit link), then checks `/healthz`. The job fails with an error annotation if the commit never appears.
+The footer version is read from `package.json` at build time (`src/version.js`), so the image needs no build arguments and the commit hash is not shown. `VITE_APP_VERSION` and `VITE_APP_COMMIT` remain optional overrides for local builds; when `VITE_APP_COMMIT` is unset the footer simply omits the commit.
 
-The workflow rejects malformed tags, tags that do not point to the current `origin/main`, and failed validation.
+## What the Release check verifies
 
-## One-time setup
+On every `v*.*.*` tag the workflow:
 
-### Tailscale
+1. Rejects malformed tags and tags that are not the current `origin/main` tip.
+2. Fails when the tag (without the leading `v`) differs from the `package.json` version.
+3. Runs script tests, application tests, lint and the production build.
 
-Create a Tailscale OAuth client with writable `auth_keys` scope and permission to create ephemeral nodes tagged `tag:ci`. The tailnet policy must allow `tag:ci` to reach the VPS on TCP port 80 (Nginx Proxy Manager, which routes the Dokploy host name).
-
-### Secrets and variable
-
-Store these repository or `Production` environment values:
-
-| Name | Kind | Value |
-|---|---|---|
-| `TS_OAUTH_CLIENT_ID` | secret | Tailscale OAuth client ID |
-| `TS_OAUTH_SECRET` | secret | Tailscale OAuth client secret |
-| `VPS_TAILNET_HOST` | secret | VPS Tailscale address |
-| `DOKPLOY_API_KEY` | secret | Dokploy API key (sent as `x-api-key`) |
-| `DOKPLOY_APPLICATION_ID` | variable | Dokploy application ID of `portfolio` |
-
-The old `VPS_SSH_KEY`, `VPS_SSH_KNOWN_HOSTS`, `VPS_SSH_USER` and `VPS_SSH_HOST` secrets are no longer used and can be deleted.
-
-### GitHub environment
-
-The repository already has a GitHub environment named `Production`. The workflow associates every release with that environment and `https://ivansevill.com`. Do not add required reviewers if tags should deploy without a manual approval step.
+A failed check means the release is inconsistent; fix it (and redeploy if needed) even though Dokploy has already started building.
 
 ## Rollback
 
-- Redeploy the previous release: re-run the `Deploy production tag` workflow for the previous tag. This only works if that tag still points at the `origin/main` tip, so otherwise use the next option.
-- Or, in the Dokploy panel (reachable over Tailscale), open the `portfolio` application, go to its deployments and redeploy the previous successful deployment.
+In the Dokploy panel, open the `portfolio` application, go to its deployments and redeploy the previous successful deployment.
 
 ## Legacy scripts
 

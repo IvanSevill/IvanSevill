@@ -1,6 +1,6 @@
 # Deploy the portfolio from a release tag
 
-Pushing a semantic-version tag such as `v1.2.3` deploys that exact commit to the VPS only after deployment-script tests, application tests, lint, and the production build pass. The tag must point to the current `main` tip.
+Pushing a semantic-version tag such as `v1.2.3` deploys that exact commit through Dokploy, only after deployment-script tests, application tests, lint, and the production build pass. The tag must point to the current `main` tip. Dokploy autodeploy-on-push is intentionally OFF: production changes only on tags.
 
 ## Release path
 
@@ -16,68 +16,47 @@ git tag -a v1.2.3 -m "Release v1.2.3"
 git push origin v1.2.3
 ```
 
-The workflow rejects malformed tags, tags that do not point to the current `origin/main`, failed validation, dirty VPS checkouts, and unexpected tag-to-commit mappings.
+## How the deploy works
+
+The `deploy` job:
+
+1. Joins the tailnet as an ephemeral `tag:ci` node and pings the VPS.
+2. Reaches the private Dokploy API at `http://dokploy.ivansevill.internal` via `curl --connect-to` against the VPS Tailscale address (no DNS needed).
+3. Calls `application.saveEnvironment` to set the Docker build args `VERSION=<tag>`, `VCS_REF=<full sha>` and `SOURCE_URL`.
+4. Calls `application.deploy`; Dokploy builds the repository `Dockerfile` from `main` and serves it through the Cloudflare Tunnel.
+5. Polls `https://ivansevill.com` for up to 15 minutes until the JavaScript bundle contains the full release SHA (the build bakes `VITE_APP_COMMIT` into the footer commit link), then checks `/healthz`. The job fails with an error annotation if the commit never appears.
+
+The workflow rejects malformed tags, tags that do not point to the current `origin/main`, and failed validation.
 
 ## One-time setup
 
 ### Tailscale
 
-The VPS is reachable only inside the tailnet. Create a Tailscale OAuth client with writable `auth_keys` scope and permission to create ephemeral nodes tagged `tag:ci`. The tailnet policy must allow `tag:ci` to reach the portfolio VPS on TCP port 22.
+Create a Tailscale OAuth client with writable `auth_keys` scope and permission to create ephemeral nodes tagged `tag:ci`. The tailnet policy must allow `tag:ci` to reach the VPS on TCP port 80 (Nginx Proxy Manager, which routes the Dokploy host name).
 
-Store these repository or `Production` environment secrets:
+### Secrets and variable
 
-| Secret | Value |
-|---|---|
-| `TS_OAUTH_CLIENT_ID` | Tailscale OAuth client ID |
-| `TS_OAUTH_SECRET` | Tailscale OAuth client secret |
-| `VPS_SSH_HOST` | VPS Tailscale IP or MagicDNS name |
-| `VPS_SSH_USER` | Dedicated deployment SSH user |
-| `VPS_SSH_KEY` | Private key for the dedicated deployment identity |
-| `VPS_SSH_KNOWN_HOSTS` | Trusted `known_hosts` entry for `VPS_SSH_HOST` |
+Store these repository or `Production` environment values:
 
-Use a dedicated SSH key, not a personal workstation key. Add its public key to the VPS account and restrict repository/environment secret access to maintainers.
+| Name | Kind | Value |
+|---|---|---|
+| `TS_OAUTH_CLIENT_ID` | secret | Tailscale OAuth client ID |
+| `TS_OAUTH_SECRET` | secret | Tailscale OAuth client secret |
+| `VPS_TAILNET_HOST` | secret | VPS Tailscale address |
+| `DOKPLOY_API_KEY` | secret | Dokploy API key (sent as `x-api-key`) |
+| `DOKPLOY_APPLICATION_ID` | variable | Dokploy application ID of `portfolio` |
 
-Generate the host-key value from a trusted device already connected to the tailnet, verify the fingerprint against the VPS, and then save the complete output as `VPS_SSH_KNOWN_HOSTS`:
-
-```bash
-ssh-keyscan -H 100.92.89.85
-```
+The old `VPS_SSH_KEY`, `VPS_SSH_KNOWN_HOSTS`, `VPS_SSH_USER` and `VPS_SSH_HOST` secrets are no longer used and can be deleted.
 
 ### GitHub environment
 
 The repository already has a GitHub environment named `Production`. The workflow associates every release with that environment and `https://ivansevill.com`. Do not add required reviewers if tags should deploy without a manual approval step.
 
-## Deployment guarantees
+## Rollback
 
-| Gate | Enforcement |
-|---|---|
-| Release authorization | Exact `vMAJOR.MINOR.PATCH` tag |
-| Source commit | Tag SHA must equal current `origin/main` |
-| Validation | Bats, Vitest, ESLint, and Vite build must pass |
-| Network | Ephemeral `tag:ci` Tailscale node |
-| SSH trust | Dedicated key and strict host-key checking |
-| Host identity | Hostname and Tailscale self identity must match `ivansevill-vm` |
-| Production config | Versioned Compose override supplies image, build context, and OCI provenance arguments |
-| Candidate | Isolated container must become healthy before cutover |
-| Rollback | Previous image is tagged immutably and restored on any cutover failure |
-| Evidence | A release receipt records tag, commit, image IDs, and rollback tag |
+- Redeploy the previous release: re-run the `Deploy production tag` workflow for the previous tag. This only works if that tag still points at the `origin/main` tip, so otherwise use the next option.
+- Or, in the Dokploy panel (reachable over Tailscale), open the `portfolio` application, go to its deployments and redeploy the previous successful deployment.
 
-The workflow fast-forwards the clean VPS checkout before invoking the tagged deployment script. It never resets, cleans, force-pulls, or stashes the checkout.
+## Legacy scripts
 
-## Manual fallback
-
-Manual deployment remains available for recovery and requires interactive confirmation of the full commit SHA:
-
-```bash
-ssh ivansevill-vm
-cd /home/ivansevill/projects/portfolio
-scripts/deploy-vps.sh --check
-scripts/deploy-vps.sh --deploy <full-commit-sha>
-scripts/verify-production.sh --expected-sha <full-commit-sha>
-```
-
-Use `scripts/deploy-vps.sh --dry-run` for read-only prerequisite checks.
-
-## Dirty checkout recovery
-
-If the VPS checkout is dirty, stop and investigate every change. Never use `git reset`, `git clean`, or automatic stashing to make deployment pass. Reconcile legitimate changes through GitHub, then restore a clean approved checkout in a separate maintenance operation.
+`scripts/deploy-vps.sh` and `scripts/verify-production.sh` (SSH and Docker Compose based) are legacy. CI no longer uses them; they remain in the repository for reference and will be removed later.

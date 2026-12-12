@@ -36,6 +36,11 @@ setup() {
   [[ "$workflow" == *'deadline=$((SECONDS + 900))'* ]]
 }
 
+@test "release verification resolves the public site outside the tailnet DNS" {
+  [[ "$workflow" == *'public_dns=(--doh-url https://1.1.1.1/dns-query)'* ]]
+  [[ "$workflow" == *'curl "${public_dns[@]}" --fail --silent --show-error --location --connect-timeout 10 --max-time 15'* ]]
+}
+
 @test "release workflow no longer uses SSH or the legacy VPS scripts" {
   [[ "$workflow" != *'VPS_SSH_'* ]]
   [[ "$workflow" != *'ssh '* ]]

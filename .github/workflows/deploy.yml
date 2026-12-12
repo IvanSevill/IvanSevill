@@ -146,15 +146,18 @@ jobs:
           # The build bakes VITE_APP_COMMIT into the JavaScript bundle (footer commit link),
           # so the full SHA is observable in the public assets once the new build serves traffic.
           site=https://ivansevill.com
+          # The tailnet DNS (Pi-hole) is not reachable from tag:ci, so resolve the public
+          # site through Cloudflare DNS over HTTPS instead of the Tailscale resolver.
+          public_dns=(--doh-url https://1.1.1.1/dns-query)
           deadline=$((SECONDS + 900))
           while (( SECONDS < deadline )); do
-            if html="$(curl --fail --silent --show-error --location --connect-timeout 10 --max-time 30 \
+            if html="$(curl "${public_dns[@]}" --fail --silent --show-error --location --connect-timeout 10 --max-time 30 \
                 --header 'Cache-Control: no-cache' "$site/?cb=$GITHUB_RUN_ID-$SECONDS")"; then
               while IFS= read -r asset; do
-                if curl --fail --silent --location --connect-timeout 10 --max-time 30 \
+                if curl "${public_dns[@]}" --fail --silent --location --connect-timeout 10 --max-time 30 \
                     --header 'Cache-Control: no-cache' "$site$asset?cb=$GITHUB_RUN_ID" |
                     grep -qF -- "$GITHUB_SHA"; then
-                  curl --fail --silent --show-error --location --connect-timeout 10 --max-time 15 \
+                  curl "${public_dns[@]}" --fail --silent --show-error --location --connect-timeout 10 --max-time 15 \
                     --output /dev/null "$site/healthz"
                   echo "Release $GITHUB_REF_NAME ($GITHUB_SHA) is live."
                   exit 0

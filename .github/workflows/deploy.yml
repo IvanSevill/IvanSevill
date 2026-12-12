@@ -69,13 +69,16 @@ jobs:
         run: npm run build
 
   deploy:
-    name: Deploy to VPS
+    name: Deploy through Dokploy
     needs: validate
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     environment:
       name: Production
       url: https://ivansevill.com
+    env:
+      DOKPLOY_HOST: dokploy.ivansevill.internal
+      SOURCE_URL: https://github.com/IvanSevill/IvanSevill
     steps:
       - name: Connect to Tailscale
         uses: tailscale/github-action@d1b6cd204f8dceda5b3eaad7f1f767be390056cd # v4
@@ -83,47 +86,83 @@ jobs:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
           tags: tag:ci
-          ping: ${{ secrets.VPS_SSH_HOST }}
+          ping: ${{ secrets.VPS_TAILNET_HOST }}
 
-      - name: Configure deployment SSH key
+      - name: Set release build arguments in Dokploy
         shell: bash
         env:
-          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
-          VPS_SSH_KNOWN_HOSTS: ${{ secrets.VPS_SSH_KNOWN_HOSTS }}
+          DOKPLOY_API_KEY: ${{ secrets.DOKPLOY_API_KEY }}
+          VPS_TAILNET_HOST: ${{ secrets.VPS_TAILNET_HOST }}
+          DOKPLOY_APPLICATION_ID: ${{ vars.DOKPLOY_APPLICATION_ID }}
         run: |
           set -Eeuo pipefail
-          install -d -m 0700 "$HOME/.ssh"
-          printf '%s\n' "$VPS_SSH_KEY" >"$HOME/.ssh/deploy_key"
-          chmod 0600 "$HOME/.ssh/deploy_key"
-          printf '%s\n' "$VPS_SSH_KNOWN_HOSTS" >"$HOME/.ssh/known_hosts"
-          chmod 0600 "$HOME/.ssh/known_hosts"
+          : "${DOKPLOY_API_KEY:?DOKPLOY_API_KEY secret is not set}"
+          : "${VPS_TAILNET_HOST:?VPS_TAILNET_HOST secret is not set}"
+          : "${DOKPLOY_APPLICATION_ID:?DOKPLOY_APPLICATION_ID variable is not set}"
 
-      - name: Deploy verified release
+          build_args="$(printf 'VERSION=%s\nVCS_REF=%s\nSOURCE_URL=%s' \
+            "$GITHUB_REF_NAME" "$GITHUB_SHA" "$SOURCE_URL")"
+          payload="$(jq -n \
+            --arg id "$DOKPLOY_APPLICATION_ID" \
+            --arg buildArgs "$build_args" \
+            '{applicationId: $id, env: "", buildArgs: $buildArgs, buildSecrets: "", createEnvFile: false}')"
+
+          # Keep the key out of the process list and the logs: pass headers via stdin.
+          printf 'x-api-key: %s\n' "$DOKPLOY_API_KEY" |
+            curl --fail --silent --show-error \
+              --connect-timeout 10 --max-time 60 \
+              --connect-to "${DOKPLOY_HOST}:80:${VPS_TAILNET_HOST}:80" \
+              --header @- \
+              --header 'Content-Type: application/json' \
+              --data "$payload" \
+              --output /dev/null \
+              "http://${DOKPLOY_HOST}/api/application.saveEnvironment"
+          echo "Dokploy build arguments set for $GITHUB_REF_NAME ($GITHUB_SHA)."
+
+      - name: Trigger Dokploy deployment
         shell: bash
         env:
-          VPS_SSH_HOST: ${{ secrets.VPS_SSH_HOST }}
-          VPS_SSH_USER: ${{ secrets.VPS_SSH_USER }}
+          DOKPLOY_API_KEY: ${{ secrets.DOKPLOY_API_KEY }}
+          VPS_TAILNET_HOST: ${{ secrets.VPS_TAILNET_HOST }}
+          DOKPLOY_APPLICATION_ID: ${{ vars.DOKPLOY_APPLICATION_ID }}
         run: |
           set -Eeuo pipefail
-          ssh \
-            -i "$HOME/.ssh/deploy_key" \
-            -o BatchMode=yes \
-            -o IdentitiesOnly=yes \
-            -o StrictHostKeyChecking=yes \
-            "$VPS_SSH_USER@$VPS_SSH_HOST" \
-            bash -s -- "$GITHUB_REF_NAME" "$GITHUB_SHA" <<'REMOTE'
-          set -Eeuo pipefail
-          readonly repo=/home/ivansevill/projects/portfolio
-          readonly release_tag=$1
-          readonly release_sha=$2
+          payload="$(jq -n --arg id "$DOKPLOY_APPLICATION_ID" '{applicationId: $id}')"
+          printf 'x-api-key: %s\n' "$DOKPLOY_API_KEY" |
+            curl --fail --silent --show-error \
+              --connect-timeout 10 --max-time 60 \
+              --connect-to "${DOKPLOY_HOST}:80:${VPS_TAILNET_HOST}:80" \
+              --header @- \
+              --header 'Content-Type: application/json' \
+              --data "$payload" \
+              --output /dev/null \
+              "http://${DOKPLOY_HOST}/api/application.deploy"
+          echo "Dokploy deployment requested."
 
-          [[ -d "$repo/.git" ]]
-          [[ "$(git -C "$repo" symbolic-ref --quiet --short HEAD)" == "main" ]]
-          [[ -z "$(git -C "$repo" status --porcelain --untracked-files=normal)" ]]
-          git -C "$repo" fetch --no-tags origin main "refs/tags/$release_tag:refs/tags/$release_tag"
-          [[ "$(git -C "$repo" rev-parse refs/remotes/origin/main)" == "$release_sha" ]]
-          [[ "$(git -C "$repo" rev-parse "refs/tags/$release_tag^{commit}")" == "$release_sha" ]]
-          git -C "$repo" pull --ff-only origin main
-          "$repo/scripts/deploy-vps.sh" --deploy-tag "$release_tag" "$release_sha"
-          "$repo/scripts/verify-production.sh" --expected-sha "$release_sha"
-          REMOTE
+      - name: Verify the release is live
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          # The build bakes VITE_APP_COMMIT into the JavaScript bundle (footer commit link),
+          # so the full SHA is observable in the public assets once the new build serves traffic.
+          site=https://ivansevill.com
+          deadline=$((SECONDS + 900))
+          while (( SECONDS < deadline )); do
+            if html="$(curl --fail --silent --show-error --location --connect-timeout 10 --max-time 30 \
+                --header 'Cache-Control: no-cache' "$site/?cb=$GITHUB_RUN_ID-$SECONDS")"; then
+              while IFS= read -r asset; do
+                if curl --fail --silent --location --connect-timeout 10 --max-time 30 \
+                    --header 'Cache-Control: no-cache' "$site$asset?cb=$GITHUB_RUN_ID" |
+                    grep -qF -- "$GITHUB_SHA"; then
+                  curl --fail --silent --show-error --location --connect-timeout 10 --max-time 15 \
+                    --output /dev/null "$site/healthz"
+                  echo "Release $GITHUB_REF_NAME ($GITHUB_SHA) is live."
+                  exit 0
+                fi
+              done < <(grep -oE '/assets/[^"'"'"' ]+\.js' <<<"$html" | sort -u)
+            fi
+            echo "Commit $GITHUB_SHA not served yet; retrying in 15s."
+            sleep 15
+          done
+          echo "::error::Release $GITHUB_REF_NAME ($GITHUB_SHA) was not observable at $site within 15 minutes. Check the Dokploy deployment logs."
+          exit 1

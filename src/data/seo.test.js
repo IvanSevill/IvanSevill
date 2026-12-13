@@ -45,7 +45,7 @@ describe('prerendered routes', () => {
       ...FEATURED_PROJECT_SLUGS.map((slug) => `projects/${slug}/index.html`),
       '404.html',
     ])
-    expect(routes[1].meta).toEqual(getPageMeta({ project: gymhub, spanish: true }))
+    expect(routes[0].meta).toEqual(getPageMeta({ project: gymhub, spanish: true }))
     expect(routes.at(-1).meta.robots).toBe('noindex,follow')
   })
 

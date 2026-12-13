@@ -9,8 +9,8 @@
   },
   "hero": {
     "greeting": "HELLO, I'M",
-    "role": "I consider myself a passionate Software Engineering student and aspiring Full-Stack developer focused on cloud development.",
-    "viewWork": "View My Work",
+    "role": "Software Engineer focused on Artificial Intelligence and cloud infrastructure.",
+    "viewWork": "Explore case studies",
     "contactMe": "Contact Me",
     "bootLine": {
       "morning": "// morning coffee?",
@@ -21,19 +21,19 @@
   },
   "about": {
     "title": "About Me",
-    "desc1": "If I had to describe myself in two words, it would be something like",
+    "desc1": "Ten years playing handball for my hometown team taught me to work for the group, and that is still how I approach engineering. If I had to sum myself up, it would be",
     "desc1_highlight": "\"active learner\"",
-    "desc1_cont": " —since I never stop learning— and if it had to be just one word, it would be",
+    "desc1_cont": " and",
     "desc2_highlight": "\"hard-worker\"",
-    "desc2": "I am a sociable person used to working in team environments. As a nature lover, I enjoy spending my free time with friends and taking long walks in nature.",
-    "growth": "Continuous Growth",
-    "growthDesc": "I love staying up to date and learning about the latest in technology whenever I have free time.",
+    "desc2": "Today I co-found Dathora, an AI and data startup for SMEs, while finishing my Software Engineering degree and building my Final Degree Project around agentic programming.",
+    "growth": "Sport & Discipline",
+    "growthDesc": "A decade of handball taught me to play for the team. Today I train running and gym, which keep me consistent and disciplined.",
     "team": "Team Player",
-    "teamDesc": "People around me describe me as open-minded, since I place great value on communication and team sports. There's nothing more rewarding than a shared victory.",
-    "passions": "Passions",
-    "passionsDesc": "Nature lover, fitness enthusiast, and technology enthusiast.",
-    "travel": "Travel Enthusiast",
-    "travelDesc": "So far I've visited 19 countries, with the goal of continuing to broaden my horizons! There's nothing I enjoy more than stepping out of my comfort zone.",
+    "teamDesc": "Whether in a three-partner startup or the AWS Student Builder Group, I enjoy turning a shared goal into a shared win.",
+    "passions": "Nature",
+    "passionsDesc": "I enjoy spending time in nature, especially near the seaside, where I can disconnect.",
+    "travel": "Travel",
+    "travelDesc": "A full Erasmus year in Hungary and Erasmus+ exchanges in Latvia and Lithuania taught me to adapt quickly to new cultures and environments.",
     "imageAlt": "Iván working at a laptop"
   },
   "experience": {
@@ -41,13 +41,26 @@
   },
   "education": {
     "title": "Education & Certifications",
-    "degree": "Degree in Software Engineering",
-    "bachelor": "Bachelor (Pre-university exams preparation)",
+    "degree": "Software Engineering degree (in progress)",
+    "university": "University of Seville",
+    "degreePeriod": "2023 – present",
+    "degreeField": "Average grade: 8.35 / 10",
+    "degreeFocus": "Final Degree Project: GymHub, comparing traditional development with agentic programming methods",
+    "dataScience": "Introduction to Data Science",
+    "networks": "CCNA: Introduction to Networks",
+    "computerSecurity": "Computer Security",
     "education": "Education",
-    "certifications": "Certifications"
+    "certifications": "Certifications",
+    "languages": "Languages",
+    "spanish": "Spanish",
+    "native": "Native",
+    "english": "English"
   },
   "projects": {
-    "title": "Featured Projects"
+    "title": "Featured Projects",
+    "caseStudy": "Read case study",
+    "source": "Source code",
+    "live": "Live app"
   },
   "timeMode": {
     "change": "Change color mode",

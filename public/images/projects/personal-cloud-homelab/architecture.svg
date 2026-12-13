@@ -1,13 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820" role="img" aria-labelledby="title desc">
-  <title id="title">Sanitized personal cloud and homelab architecture</title><desc id="desc">Private clients reach container stacks through private DNS and controlled ingress, backed by SMB storage, layered monitoring and encrypted off-host recovery.</desc>
-  <defs><style>.bg{fill:#070a0c}.box{fill:#0d1418;stroke:#42dda2;stroke-width:2}.soft{fill:#10171c;stroke:#68808a;stroke-width:2}.warn{fill:#17140d;stroke:#ffc85c;stroke-width:2}.line{fill:none;stroke:#42dda2;stroke-width:3}.dash{fill:none;stroke:#8ea2aa;stroke-width:2;stroke-dasharray:10 8}.h{fill:#edf7f3;font:700 24px ui-monospace,monospace}.t{fill:#b5c4bf;font:18px ui-monospace,monospace}.k{fill:#42dda2;font:700 17px ui-monospace,monospace}.w{fill:#ffc85c;font:17px ui-monospace,monospace}</style><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#42dda2"/></marker></defs>
-  <rect class="bg" width="1400" height="820"/><text class="k" x="65" y="60">PERSONAL CLOUD · PUBLIC-SAFE VIEW</text>
-  <rect class="soft" x="70" y="125" width="250" height="110"/><text class="h" x="105" y="170">Private clients</text><text class="t" x="105" y="205">trusted devices</text>
-  <rect class="box" x="420" y="125" width="290" height="110"/><text class="h" x="455" y="170">Private access</text><text class="t" x="455" y="205">Tailscale · private DNS</text><path class="line" d="M320 180H405" marker-end="url(#a)"/>
-  <rect class="box" x="810" y="125" width="290" height="110"/><text class="h" x="845" y="170">Controlled ingress</text><text class="t" x="845" y="205">reverse proxy · hardening</text><path class="line" d="M710 180H795" marker-end="url(#a)"/>
-  <rect class="box" x="810" y="355" width="400" height="155"/><text class="h" x="845" y="402">ivansevill-vm</text><text class="t" x="845" y="440">Ubuntu ARM64 · Oracle/KVM</text><text class="t" x="845" y="475">Docker Compose stacks</text><path class="line" d="M955 235V340" marker-end="url(#a)"/>
-  <rect class="warn" x="70" y="370" width="330" height="135"/><text class="h" x="105" y="416">SMB-backed storage</text><text class="t" x="105" y="452">persistent service data</text><text class="w" x="105" y="482">single failure domain</text><path class="line" d="M400 438H795" marker-end="url(#a)"/>
-  <rect class="soft" x="70" y="610" width="420" height="120"/><text class="h" x="105" y="654">Layered monitoring</text><text class="t" x="105" y="690">availability · host · DNS · healthchecks · Sentinel</text><path class="dash" d="M490 670H1010V525"/>
-  <rect class="box" x="760" y="610" width="450" height="120"/><text class="h" x="795" y="654">Encrypted recovery</text><text class="t" x="795" y="690">Restic · off-VPS · isolated restore tested</text><path class="dash" d="M985 610V525"/>
-  <text class="w" x="70" y="785">Off-host Vaultwarden backup is not presented as full 3-2-1 coverage.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">Sanitized personal cloud and homelab architecture with Dokploy</title>
+  <desc id="desc">Private clients reach services through Tailscale, Pi-hole DNS and Nginx Proxy Manager, which stay outside Dokploy. Dokploy deploys the Compose stacks from a versioned infrastructure repository and releases the portfolio from Git tags. Storage-dependent containers wait for SMB mounts behind a fail-closed guard; monitoring and encrypted recovery run alongside.</desc>
+  <defs>
+    <style>.bg{fill:#070a0c}.box{fill:#0d1418;stroke:#42dda2;stroke-width:2}.core{fill:#0b1a16;stroke:#42dda2;stroke-width:3}.soft{fill:#10171c;stroke:#68808a;stroke-width:2}.alt{fill:#120f1c;stroke:#ad8dff;stroke-width:2}.warn{fill:#17140d;stroke:#ffc85c;stroke-width:2}.frame{fill:none;stroke:#2f4a42;stroke-width:2;stroke-dasharray:6 6}.line{fill:none;stroke:#42dda2;stroke-width:3}.pline{fill:none;stroke:#ad8dff;stroke-width:3}.dash{fill:none;stroke:#8ea2aa;stroke-width:2;stroke-dasharray:10 8}.h{fill:#edf7f3;font:700 23px ui-monospace,monospace}.t{fill:#b5c4bf;font:17px ui-monospace,monospace}.k{fill:#42dda2;font:700 17px ui-monospace,monospace}.p{fill:#ad8dff;font:700 15px ui-monospace,monospace}.w{fill:#ffc85c;font:16px ui-monospace,monospace}</style>
+    <marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#42dda2"/></marker>
+    <marker id="b" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6Z" fill="#ad8dff"/></marker>
+  </defs>
+  <rect class="bg" width="1400" height="900"/>
+  <text class="k" x="60" y="56">PERSONAL CLOUD · PUBLIC-SAFE VIEW</text>
+
+  <!-- Access path (outside Dokploy) -->
+  <rect class="soft" x="60" y="100" width="250" height="104"/>
+  <text class="h" x="88" y="143">Private clients</text><text class="t" x="88" y="176">trusted devices</text>
+  <rect class="box" x="400" y="100" width="300" height="104"/>
+  <text class="h" x="428" y="143">Private access</text><text class="t" x="428" y="176">Tailscale · Pi-hole DNS</text>
+  <rect class="box" x="790" y="100" width="300" height="104"/>
+  <text class="h" x="818" y="143">Ingress</text><text class="t" x="818" y="176">Nginx Proxy Manager</text>
+  <path class="line" d="M310 152H392" marker-end="url(#a)"/>
+  <path class="line" d="M700 152H782" marker-end="url(#a)"/>
+  <rect class="frame" x="385" y="84" width="720" height="136"/>
+  <text class="w" x="1120" y="140">outside Dokploy:</text>
+  <text class="w" x="1120" y="164">access path to</text>
+  <text class="w" x="1120" y="188">Dokploy itself</text>
+
+  <!-- VPS -->
+  <rect class="frame" x="385" y="270" width="960" height="330"/>
+  <text class="k" x="410" y="306">ivansevill-vm · Oracle VPS · Ubuntu ARM64</text>
+  <path class="line" d="M940 204V330" marker-end="url(#a)"/>
+  <rect class="core" x="410" y="335" width="420" height="120"/>
+  <text class="h" x="440" y="380">Dokploy</text><text class="t" x="440" y="412">deploys and configures stacks</text><text class="t" x="440" y="438">env vars · no committed secrets</text>
+  <rect class="box" x="880" y="335" width="440" height="120"/>
+  <text class="h" x="910" y="380">Docker Compose stacks</text><text class="t" x="910" y="412">services · dashboards · portfolio</text><text class="t" x="910" y="438">Homepage tiles from proxy routes</text>
+  <path class="line" d="M830 395H872" marker-end="url(#a)"/>
+  <rect class="warn" x="410" y="490" width="420" height="88"/>
+  <text class="h" x="440" y="528">Fail-closed guard</text><text class="t" x="440" y="558">containers wait for SMB mounts</text>
+  <path class="dash" d="M1100 455V490H830"/>
+
+  <!-- Delivery -->
+  <rect class="alt" x="60" y="270" width="270" height="104"/>
+  <text class="h" x="88" y="313">Infra repository</text><text class="t" x="88" y="346">Compose · .env.example</text>
+  <rect class="alt" x="60" y="410" width="270" height="104"/>
+  <text class="h" x="88" y="453">Portfolio release</text><text class="t" x="88" y="486">Git tag → CI → API</text>
+  <path class="pline" d="M330 322H370V375H402" marker-end="url(#b)"/>
+  <path class="pline" d="M330 462H370V415H402" marker-end="url(#b)"/>
+  <text class="p" x="60" y="545">versioned delivery</text>
+
+  <!-- Supporting layers -->
+  <rect class="soft" x="60" y="650" width="400" height="120"/>
+  <text class="h" x="88" y="694">SMB/CIFS storage</text><text class="t" x="88" y="726">persistent service data</text><text class="w" x="88" y="752">single failure domain</text>
+  <rect class="box" x="500" y="650" width="400" height="120"/>
+  <text class="h" x="528" y="694">Layered monitoring</text><text class="t" x="528" y="726">Uptime Kuma · host · DNS</text><text class="t" x="528" y="752">container health · Sentinel</text>
+  <rect class="box" x="940" y="650" width="400" height="120"/>
+  <text class="h" x="968" y="694">Encrypted recovery</text><text class="t" x="968" y="726">Restic · off-VPS</text><text class="t" x="968" y="752">isolated restore tested</text>
+  <path class="dash" d="M260 650V578H410"/>
+  <path class="dash" d="M700 650V600"/>
+  <path class="dash" d="M1140 650V600"/>
+
+  <text class="t" x="60" y="840">Addresses, private hostnames and the full service inventory are intentionally omitted.</text>
+  <text class="t" x="60" y="866">The off-host Vaultwarden backup is not presented as full 3-2-1 coverage.</text>
 </svg>

@@ -1,0 +1,618 @@
+{
+  "owner": "IvanSevill",
+  "generatedAt": "2026-12-13T11:05:03.957Z",
+  "repos": [
+    {
+      "name": "npm-homepage-discovery",
+      "description": "Auto-generate a flat Homepage dashboard of live Nginx Proxy Manager services, using each service's own favicon",
+      "url": "https://github.com/IvanSevill/npm-homepage-discovery",
+      "homepage": null,
+      "topics": [
+        "dashboard",
+        "homelab",
+        "homepage",
+        "nginx-proxy-manager",
+        "self-hosted"
+      ],
+      "languages": [
+        {
+          "name": "Python",
+          "share": 98.8
+        },
+        {
+          "name": "Dockerfile",
+          "share": 1.2
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2026-12-13T01:48:43Z"
+    },
+    {
+      "name": "TutorLearning",
+      "description": "Course platform for teachers and students, built with FastAPI and React",
+      "url": "https://github.com/IvanSevill/TutorLearning",
+      "homepage": null,
+      "topics": [
+        "fastapi",
+        "google-cloud-storage",
+        "learning-management-system",
+        "mysql",
+        "react",
+        "sqlalchemy",
+        "vite"
+      ],
+      "languages": [
+        {
+          "name": "Python",
+          "share": 55.6
+        },
+        {
+          "name": "JavaScript",
+          "share": 38
+        },
+        {
+          "name": "CSS",
+          "share": 4.1
+        },
+        {
+          "name": "Mermaid",
+          "share": 1.4
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2026-11-05T16:25:14Z"
+    },
+    {
+      "name": "HeatDistribution",
+      "description": "Heat plate simulator comparing Jacobi, Gauss-Seidel and SOR with OpenMP and Raylib",
+      "url": "https://github.com/IvanSevill/HeatDistribution",
+      "homepage": null,
+      "topics": [
+        "gauss-seidel",
+        "heat-equation",
+        "jacobi",
+        "numerical-methods",
+        "openmp",
+        "parallel-computing",
+        "raylib",
+        "successive-over-relaxation"
+      ],
+      "languages": [
+        {
+          "name": "C++",
+          "share": 49.4
+        },
+        {
+          "name": "C",
+          "share": 45.1
+        },
+        {
+          "name": "Batchfile",
+          "share": 5.5
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2026-11-05T15:23:59Z"
+    },
+    {
+      "name": "Usb-GPT",
+      "description": "Portable Windows chat UI for local llamafile models, run from a USB drive or folder.",
+      "url": "https://github.com/IvanSevill/Usb-GPT",
+      "homepage": null,
+      "topics": [
+        "chat-ui",
+        "flask",
+        "llamafile",
+        "local-llm",
+        "portable",
+        "react",
+        "windows"
+      ],
+      "languages": [
+        {
+          "name": "Python",
+          "share": 52.2
+        },
+        {
+          "name": "JavaScript",
+          "share": 47.4
+        },
+        {
+          "name": "Batchfile",
+          "share": 0.4
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2026-11-05T09:17:41Z"
+    },
+    {
+      "name": "exam-keywords-game",
+      "description": "Browser game that blanks key terms in exam answers so you recall them by typing",
+      "url": "https://github.com/IvanSevill/exam-keywords-game",
+      "homepage": null,
+      "topics": [
+        "active-recall",
+        "exam-preparation",
+        "flashcards",
+        "github-pages",
+        "javascript",
+        "papaparse",
+        "study-tool"
+      ],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "share": 47.1
+        },
+        {
+          "name": "HTML",
+          "share": 28.8
+        },
+        {
+          "name": "CSS",
+          "share": 24.1
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2026-11-04T17:49:31Z"
+    },
+    {
+      "name": "opencode-dictation",
+      "description": "Offline voice dictation for the OpenCode terminal.",
+      "url": "https://github.com/IvanSevill/opencode-dictation",
+      "homepage": null,
+      "topics": [
+        "offline",
+        "opencode",
+        "pipewire",
+        "plugin",
+        "speech-to-text",
+        "tui",
+        "voice-dictation",
+        "vosk"
+      ],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "share": 83.4
+        },
+        {
+          "name": "Python",
+          "share": 16.6
+        },
+        {
+          "name": "Shell",
+          "share": 0.1
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2026-11-04T17:49:29Z"
+    },
+    {
+      "name": "AI-travel-assistant",
+      "description": "Streamlit day-by-day trip planner using Gemini, Google Maps data, and spoken summaries.",
+      "url": "https://github.com/IvanSevill/AI-travel-assistant",
+      "homepage": null,
+      "topics": [
+        "function-calling",
+        "gemini",
+        "google-maps-api",
+        "pydantic",
+        "streamlit",
+        "text-to-speech",
+        "travel-planner"
+      ],
+      "languages": [
+        {
+          "name": "Python",
+          "share": 100
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2026-11-04T17:49:26Z"
+    },
+    {
+      "name": "RockPaperScissors",
+      "description": "Webcam Rock-Paper-Scissors with in-browser MediaPipe hand tracking and a leaderboard.",
+      "url": "https://github.com/IvanSevill/RockPaperScissors",
+      "homepage": null,
+      "topics": [
+        "docker",
+        "fastapi",
+        "hand-tracking",
+        "mediapipe",
+        "react",
+        "rock-paper-scissors",
+        "sqlite",
+        "vite"
+      ],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "share": 50.7
+        },
+        {
+          "name": "CSS",
+          "share": 31.9
+        },
+        {
+          "name": "Python",
+          "share": 14
+        },
+        {
+          "name": "Dockerfile",
+          "share": 1.8
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2026-11-04T17:49:20Z"
+    },
+    {
+      "name": "sevipomodoro",
+      "description": "A keyboard-first Pomodoro timer for your terminal.",
+      "url": "https://github.com/IvanSevill/sevipomodoro",
+      "homepage": null,
+      "topics": [
+        "bubbletea",
+        "go",
+        "lipgloss",
+        "pomodoro",
+        "pomodoro-timer",
+        "productivity",
+        "terminal",
+        "tui"
+      ],
+      "languages": [
+        {
+          "name": "Go",
+          "share": 99.5
+        },
+        {
+          "name": "Makefile",
+          "share": 0.5
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2026-11-04T17:35:59Z"
+    },
+    {
+      "name": "CalorieTracking",
+      "description": "Photograph a meal and get AI-estimated calories and macros, built on Firebase",
+      "url": "https://github.com/IvanSevill/CalorieTracking",
+      "homepage": null,
+      "topics": [
+        "calorie-tracker",
+        "firebase",
+        "gemini",
+        "nutrition",
+        "openfoodfacts",
+        "typescript",
+        "vertex-ai",
+        "vite"
+      ],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "share": 33.9
+        },
+        {
+          "name": "TypeScript",
+          "share": 28.9
+        },
+        {
+          "name": "CSS",
+          "share": 26
+        },
+        {
+          "name": "HTML",
+          "share": 11.2
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2026-11-04T13:09:05Z"
+    },
+    {
+      "name": "ai-inference-platform",
+      "description": "Runs LLM prompts as queued jobs: FastAPI, RabbitMQ, Ollama, PostgreSQL, Grafana",
+      "url": "https://github.com/IvanSevill/ai-inference-platform",
+      "homepage": null,
+      "topics": [
+        "docker-compose",
+        "fastapi",
+        "github-actions",
+        "grafana",
+        "kubernetes",
+        "ollama",
+        "prometheus",
+        "rabbitmq"
+      ],
+      "languages": [
+        {
+          "name": "Python",
+          "share": 96.2
+        },
+        {
+          "name": "Dockerfile",
+          "share": 3.8
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2026-11-04T13:09:01Z"
+    },
+    {
+      "name": "SeviCV",
+      "description": "See what software can read from your CV, right in your browser.",
+      "url": "https://github.com/IvanSevill/SeviCV",
+      "homepage": null,
+      "topics": [
+        "ats",
+        "byok",
+        "cv",
+        "gemini",
+        "pdf",
+        "pdfjs",
+        "privacy",
+        "vite"
+      ],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "share": 94.6
+        },
+        {
+          "name": "CSS",
+          "share": 2.7
+        },
+        {
+          "name": "HTML",
+          "share": 2.5
+        },
+        {
+          "name": "Dockerfile",
+          "share": 0.1
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2026-11-04T12:04:15Z"
+    },
+    {
+      "name": "LensPortExtension",
+      "description": "Browser extension that OCRs a selected page area and translates it via a Flask server.",
+      "url": "https://github.com/IvanSevill/LensPortExtension",
+      "homepage": null,
+      "topics": [
+        "browser-extension",
+        "docker",
+        "flask",
+        "manifest-v3",
+        "ocr",
+        "tesseract",
+        "translation"
+      ],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "share": 65.9
+        },
+        {
+          "name": "HTML",
+          "share": 13.9
+        },
+        {
+          "name": "Python",
+          "share": 12.5
+        },
+        {
+          "name": "Dockerfile",
+          "share": 4.2
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2026-02-19T10:25:23Z"
+    },
+    {
+      "name": "ADDA-Lab4",
+      "description": "Graph-modeled problems in Java, solved with dynamic programming and backtracking",
+      "url": "https://github.com/IvanSevill/ADDA-Lab4",
+      "homepage": null,
+      "topics": [
+        "algorithms",
+        "backtracking",
+        "dynamic-programming",
+        "graphs",
+        "java",
+        "university-project"
+      ],
+      "languages": [
+        {
+          "name": "Java",
+          "share": 100
+        }
+      ],
+      "stars": 5,
+      "archived": false,
+      "pushedAt": "2025-05-07T15:21:41Z"
+    },
+    {
+      "name": "ADDA-Lab3",
+      "description": "Optimization coursework in Java using integer linear programming and genetic algorithms",
+      "url": "https://github.com/IvanSevill/ADDA-Lab3",
+      "homepage": null,
+      "topics": [
+        "genetic-algorithms",
+        "java",
+        "linear-programming",
+        "optimization",
+        "university-project"
+      ],
+      "languages": [
+        {
+          "name": "Java",
+          "share": 77
+        },
+        {
+          "name": "Linear Programming",
+          "share": 23
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2025-05-03T16:55:34Z"
+    },
+    {
+      "name": "AISS-LAB",
+      "description": "Java labs on software integration from the AISS course at the University of Seville",
+      "url": "https://github.com/IvanSevill/AISS-LAB",
+      "homepage": null,
+      "topics": [
+        "java",
+        "software-integration",
+        "university-project"
+      ],
+      "languages": [
+        {
+          "name": "Java",
+          "share": 100
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2025-04-06T19:30:54Z"
+    },
+    {
+      "name": "ADDA-Lab2",
+      "description": "Java coursework on trees and graphs for the ADDA course at the University of Seville",
+      "url": "https://github.com/IvanSevill/ADDA-Lab2",
+      "homepage": null,
+      "topics": [
+        "algorithms",
+        "graphs",
+        "java",
+        "trees",
+        "university-project"
+      ],
+      "languages": [
+        {
+          "name": "Java",
+          "share": 100
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2025-03-21T17:21:38Z"
+    },
+    {
+      "name": "ADDA-Lab1",
+      "description": "Java exercises in iterative, recursive and functional styles, with complexity analysis",
+      "url": "https://github.com/IvanSevill/ADDA-Lab1",
+      "homepage": null,
+      "topics": [
+        "algorithms",
+        "complexity-analysis",
+        "functional-programming",
+        "java",
+        "recursion",
+        "university-project"
+      ],
+      "languages": [
+        {
+          "name": "Java",
+          "share": 100
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2025-03-21T17:17:12Z"
+    },
+    {
+      "name": "ProyectoIISSI2-Base",
+      "description": "Base for the DeliverUS group project: backend plus customer and owner frontends",
+      "url": "https://github.com/IvanSevill/ProyectoIISSI2-Base",
+      "homepage": null,
+      "topics": [
+        "expo",
+        "express",
+        "full-stack",
+        "javascript",
+        "react-native",
+        "sequelize",
+        "university-project"
+      ],
+      "languages": [
+        {
+          "name": "JavaScript",
+          "share": 100
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2025-03-13T22:02:44Z"
+    },
+    {
+      "name": "ProyectosPython",
+      "description": "Solved Python exams and exercises from a first-year programming course",
+      "url": "https://github.com/IvanSevill/ProyectosPython",
+      "homepage": null,
+      "topics": [
+        "beginner-projects",
+        "programming-exercises",
+        "python",
+        "university-project"
+      ],
+      "languages": [
+        {
+          "name": "Python",
+          "share": 100
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2025-01-06T13:24:19Z"
+    },
+    {
+      "name": "BudgetBuddy",
+      "description": "Hackathon prototype: build a shopping list and find the cheapest supermarket",
+      "url": "https://github.com/IvanSevill/BudgetBuddy",
+      "homepage": null,
+      "topics": [
+        "css",
+        "hackathon",
+        "html",
+        "javascript",
+        "price-comparison",
+        "prototype",
+        "shopping-list"
+      ],
+      "languages": [
+        {
+          "name": "CSS",
+          "share": 46.8
+        },
+        {
+          "name": "JavaScript",
+          "share": 36.3
+        },
+        {
+          "name": "HTML",
+          "share": 16.9
+        }
+      ],
+      "stars": 0,
+      "archived": false,
+      "pushedAt": "2024-03-16T11:04:32Z"
+    }
+  ]
+}

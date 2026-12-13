@@ -1,134 +1,17 @@
 export const FEATURED_PROJECT_SLUGS = [
-  'kaiprompt',
   'gymhub',
   'personal-cloud-homelab',
   'quota-watch',
   'aiss-miner',
 ]
 
+// Optional per-locale `delivery` block inside content.en / content.es, rendered as a "CI/CD" section
+// on the case-study page only when `delivery.items` is non-empty:
+//   delivery: { summary?: string, items: string[] }   // items: verifiable facts, e.g. workflow names and checks
+// Leave it as `null` (or omit it) to render nothing.
 const project = (shared, en, es) => ({ ...shared, content: { en, es } })
 
-export const featuredProjects = [
-  project(
-    {
-      slug: 'kaiprompt',
-      name: 'Kaiprompt',
-      type: { en: 'Independent developer tool', es: 'Herramienta independiente para desarrollo' },
-      status: { en: 'Active development', es: 'Desarrollo activo' },
-      role: { en: 'Creator and maintainer', es: 'Creador y mantenedor' },
-      stack: ['Node.js', 'ES modules', 'Terminal UI', 'Kotlin', 'Jetpack Compose', 'HTTP', 'SSE', 'AES-256-GCM'],
-      links: { github: 'https://github.com/IvanSevill/kaiprompt' },
-      deployment: {
-        en: 'Local-first CLI/TUI with an optional Android companion; no hosted Kaiprompt backend.',
-        es: 'CLI/TUI local con aplicación Android opcional; Kaiprompt no tiene un backend alojado.',
-      },
-      architectureImage: '/images/projects/kaiprompt/architecture.svg',
-      media: [
-        {
-          src: '/images/projects/kaiprompt/kaiprompt-tui.webp',
-          width: 934,
-          height: 431,
-          kind: 'terminal',
-          alt: {
-            en: 'Kaiprompt TUI showing queued jobs with engine, prompt and status',
-            es: 'TUI de Kaiprompt con trabajos en cola, motor, prompt y estado',
-          },
-          caption: {
-            en: 'Kaiprompt queue TUI with synthetic jobs demonstrating the local-first scheduler.',
-            es: 'TUI de cola de Kaiprompt con trabajos sintéticos que muestran el planificador local.',
-          },
-        },
-        {
-          src: '/images/projects/kaiprompt/cli-help.svg',
-          width: 1400,
-          height: 820,
-          kind: 'terminal',
-          alt: {
-            en: 'Kaiprompt CLI help showing queue, runner, session and mobile commands',
-            es: 'Ayuda real de la CLI de Kaiprompt con comandos de cola, ejecución, sesiones y móvil',
-          },
-          caption: {
-            en: 'Rendered from the real `node kaip.mjs help` output, with paths and user data omitted.',
-            es: 'Renderizado a partir de la salida real de `node kaip.mjs help`, sin rutas ni datos personales.',
-          },
-        },
-      ],
-    },
-    {
-      summary: 'A local-first queue and scheduler for Claude Code, Codex and OpenCode jobs, with persistent engine-specific sessions and an Android monitoring companion.',
-      eyebrow: 'Local agent orchestration',
-      problem: 'Coding-agent work is often interrupted by quota windows or needs to start while nobody is at the terminal. Kaiprompt separates queueing from execution and keeps related jobs attached to the correct engine session.',
-      features: [
-        'Queues sequential, priority and scheduled jobs without launching them at creation time.',
-        'Resumes engine-specific sessions by target and serializes jobs that share a conversation.',
-        'Checks fresh provider-aware quota snapshots before launch and keeps exhausted jobs pending until the authoritative reset time.',
-        'Provides plain and full-screen runners plus local HTTP/SSE monitoring for the Android companion.',
-        'Pairs devices with bearer authentication and AES-256-GCM sealed response payloads.',
-      ],
-      decisions: [
-        'The Node.js core uses only platform APIs, keeping installation and local operation dependency-free.',
-        'Engine adapters isolate Claude Code, Codex and OpenCode command and session semantics.',
-        'Execution remains on the user machine; remote access is monitoring rather than hosted execution.',
-      ],
-      challenges: [
-        'Mapping each engine to the quota provider that funds it while preserving a safe reactive fallback.',
-        'Preserving queue order and session identity across scheduled, sequential and parallel target lanes.',
-        'Defining an honest security boundary for local HTTP, remote tunnels and paired mobile clients.',
-      ],
-      lessons: [
-        'Provider adapters need explicit capability differences rather than a false universal abstraction.',
-        'Persisted runner state and clear failure semantics matter more than visual polish in unattended tools.',
-      ],
-      limitations: [
-        'Active independent project, not presented as a mature production service.',
-        'Jobs do not run while the host machine and runner are offline.',
-        'Stale, unavailable or malformed quota snapshots fail open to reactive detection rather than blocking work indefinitely.',
-        'Unknown providers retain reactive quota detection because no canonical pre-flight source is available.',
-        'The Android companion monitors the queue but deliberately exposes limited mutation controls.',
-      ],
-      future: [
-        'Broaden canonical pre-flight coverage only when a provider exposes a trustworthy quota source.',
-        'Continue hardening provider adapters and Android release delivery.',
-      ],
-    },
-    {
-      summary: 'Cola y planificador local para trabajos de Claude Code, Codex y OpenCode, con sesiones persistentes por motor y una aplicación Android de monitorización.',
-      eyebrow: 'Orquestación local de agentes',
-      problem: 'El trabajo con agentes de código suele interrumpirse por ventanas de cuota o necesita empezar sin nadie frente al terminal. Kaiprompt separa la creación de la cola de su ejecución y conserva cada trabajo en la sesión correcta del motor.',
-      features: [
-        'Encola trabajos secuenciales, prioritarios y programados sin ejecutarlos al crearlos.',
-        'Reanuda sesiones específicas de cada motor por objetivo y serializa trabajos de una misma conversación.',
-        'Consulta cuotas por proveedor antes de ejecutar y mantiene los trabajos agotados pendientes hasta la hora de restablecimiento autoritativa.',
-        'Incluye ejecutores en texto y pantalla completa, además de monitorización HTTP/SSE local para Android.',
-        'Empareja dispositivos con autenticación bearer y respuestas selladas con AES-256-GCM.',
-      ],
-      decisions: [
-        'El núcleo Node.js usa únicamente APIs de la plataforma para mantener una instalación sin dependencias.',
-        'Los adaptadores aíslan las diferencias de comandos y sesiones de Claude Code, Codex y OpenCode.',
-        'La ejecución permanece en el equipo local; el acceso remoto monitoriza, no hospeda los trabajos.',
-      ],
-      challenges: [
-        'Relacionar cada motor con el proveedor que financia su cuota sin perder un fallback reactivo seguro.',
-        'Conservar orden e identidad de sesión entre carriles programados, secuenciales y paralelos.',
-        'Definir un límite de seguridad honesto para HTTP local, túneles remotos y clientes emparejados.',
-      ],
-      lessons: [
-        'Los adaptadores deben expresar diferencias de capacidad y evitar una abstracción universal ficticia.',
-        'El estado persistente y una semántica clara de fallos importan más que el acabado visual en herramientas desatendidas.',
-      ],
-      limitations: [
-        'Proyecto independiente activo, no presentado como servicio maduro de producción.',
-        'Los trabajos no se ejecutan si el equipo y el runner están apagados.',
-        'Las capturas de cuota obsoletas, ausentes o malformadas permiten ejecutar y delegan la detección al flujo reactivo.',
-        'Los proveedores desconocidos conservan la detección reactiva porque no existe una fuente canónica previa.',
-        'La aplicación Android monitoriza la cola y limita deliberadamente las operaciones de escritura.',
-      ],
-      future: [
-        'Ampliar la comprobación previa solo cuando un proveedor disponga de una fuente de cuota fiable.',
-        'Seguir endureciendo adaptadores y la distribución de versiones Android.',
-      ],
-    },
-  ),
+const projectEntries = [
   project(
     {
       slug: 'gymhub',
@@ -137,10 +20,10 @@ export const featuredProjects = [
       status: { en: 'Active development', es: 'Desarrollo activo' },
       role: { en: 'Creator and full-stack developer', es: 'Creador y desarrollador full-stack' },
       stack: ['React 19', 'TypeScript', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Google Calendar', 'Fitbit', 'Gemini', 'MCP'],
-      links: { github: 'https://github.com/IvanSevill/GymHub' },
+      links: { github: 'https://github.com/IvanSevill/GymHub', live: 'https://gym-hub-frontend-opal.vercel.app' },
       deployment: {
-        en: 'Designed as a responsive web application; deployment availability is not asserted here.',
-        es: 'Diseñada como aplicación web responsive; aquí no se afirma disponibilidad de despliegue.',
+        en: 'Public frontend deployed on Vercel; availability of the rest of the stack is not asserted here.',
+        es: 'Frontend público desplegado en Vercel; aquí no se afirma la disponibilidad del resto del stack.',
       },
       architectureImage: '/images/projects/gymhub/architecture.svg',
       media: [
@@ -175,6 +58,8 @@ export const featuredProjects = [
       ],
     },
     {
+      // TODO(owner): CI/CD placeholder, renders nothing until filled. Shape: { summary?, items: string[] }.
+      delivery: null,
       summary: 'A responsive React fitness platform with a FastAPI core, calendar and Fitbit integrations, analytics, and a separate Gemini assistant service backed by 27 MCP tools.',
       eyebrow: 'Personal fitness data platform',
       problem: 'Workout logs, calendar plans and wearable data live in separate systems. GymHub joins them into one single-user workspace that turns raw records into actionable training context.',
@@ -211,6 +96,8 @@ export const featuredProjects = [
       ],
     },
     {
+      // TODO(owner): CI/CD placeholder, renders nothing until filled. Shape: { summary?, items: string[] }.
+      delivery: null,
       summary: 'Plataforma web responsive de fitness con React, núcleo FastAPI, integraciones con Calendar y Fitbit, analítica y un servicio Gemini separado respaldado por 27 herramientas MCP.',
       eyebrow: 'Plataforma personal de datos de entrenamiento',
       problem: 'Los entrenamientos, la planificación y los datos del wearable viven en sistemas distintos. GymHub los reúne en un espacio personal que convierte registros en contexto útil para entrenar.',
@@ -254,7 +141,7 @@ export const featuredProjects = [
       type: { en: 'Independent infrastructure case study', es: 'Caso independiente de infraestructura' },
       status: { en: 'Implemented and maintained', es: 'Implementado y mantenido' },
       role: { en: 'Infrastructure designer and operator', es: 'Diseñador y operador de infraestructura' },
-      stack: ['Ubuntu ARM64', 'Oracle/KVM', 'Docker Compose', 'Reverse proxy', 'Tailscale', 'SMB', 'Restic', 'Uptime Kuma', 'Netdata', 'Pi-hole'],
+      stack: ['Dokploy', 'Docker Compose', 'Ubuntu ARM64', 'Oracle VPS', 'Nginx Proxy Manager', 'Tailscale', 'Pi-hole', 'SMB/CIFS', 'Restic', 'Uptime Kuma', 'Homepage'],
       links: {},
       deployment: {
         en: 'Private infrastructure under the public-safe host label `ivansevill-vm`; no public repository is required.',
@@ -264,18 +151,20 @@ export const featuredProjects = [
       media: [],
     },
     {
-      summary: 'A private Ubuntu ARM64 cloud and homelab environment with containerized services, private access, layered monitoring and tested encrypted Vaultwarden recovery.',
+      summary: 'A private Ubuntu ARM64 cloud and homelab platform whose services are deployed through Dokploy, with private access, layered monitoring and tested encrypted Vaultwarden recovery.',
       eyebrow: 'Private infrastructure case study',
       problem: 'A useful personal platform needs repeatable operations, private access and recoverable state without exposing the services or operational details that make it safe.',
       features: [
-        'Runs Docker Compose stacks on an Ubuntu ARM64 Oracle/KVM virtual machine.',
-        'Combines reverse proxying with Tailscale and private DNS for intentionally separated access paths.',
-        'Uses SMB-backed central storage for persistent service data where appropriate.',
-        'Monitors availability, hosts, DNS and container health with multiple independent signals and Sentinel checks.',
-        'Creates encrypted Restic backups for Vaultwarden and has completed an isolated restore test.',
-        'Uses a GitHub-first release workflow for this portfolio.',
+        'Deploys the Docker Compose stacks of an Ubuntu ARM64 Oracle VPS through Dokploy, from a versioned infrastructure repository with no committed secrets.',
+        'Injects configuration as Dokploy environment variables; every stack ships an .env.example instead of real values.',
+        'Releases this portfolio from Git tags through the Dokploy API, with build, tests and a post-deploy check in CI.',
+        'Builds a Homepage dashboard automatically from the reverse-proxy routes with npm-homepage-discovery, an open-source tool I wrote.',
+        'Combines Nginx Proxy Manager with Tailscale and Pi-hole private DNS for intentionally separated access paths.',
+        'Starts storage-dependent containers only after the SMB/CIFS mounts are ready, through a fail-closed systemd guard.',
+        'Monitors availability, hosts, DNS and container health with independent signals, and keeps encrypted Restic backups of Vaultwarden with a tested restore.',
       ],
       decisions: [
+        'The reverse proxy and DNS stay outside Dokploy as plain Compose stacks, because they are the access path to Dokploy itself.',
         'Public documentation describes control layers and outcomes while omitting addresses, private names and service inventory.',
         'Private-network access is the default for sensitive services instead of relying only on application login screens.',
         'Recovery is treated as a tested procedure, not merely a successful backup command.',
@@ -300,18 +189,20 @@ export const featuredProjects = [
       ],
     },
     {
-      summary: 'Entorno privado de nube y homelab sobre Ubuntu ARM64 con servicios en contenedores, acceso privado, monitorización por capas y recuperación cifrada de Vaultwarden probada.',
+      summary: 'Plataforma privada de nube y homelab sobre Ubuntu ARM64 cuyos servicios se despliegan con Dokploy, con acceso privado, monitorización por capas y recuperación cifrada de Vaultwarden probada.',
       eyebrow: 'Caso de estudio de infraestructura privada',
       problem: 'Una plataforma personal útil necesita operaciones repetibles, acceso privado y estado recuperable sin exponer los detalles operativos que la mantienen segura.',
       features: [
-        'Ejecuta stacks Docker Compose en una máquina virtual Ubuntu ARM64 sobre Oracle/KVM.',
-        'Combina proxy inverso, Tailscale y DNS privado para separar intencionadamente las vías de acceso.',
-        'Usa almacenamiento central mediante SMB para datos persistentes cuando corresponde.',
-        'Monitoriza disponibilidad, host, DNS y salud de contenedores con señales independientes y Sentinel.',
-        'Genera copias Restic cifradas de Vaultwarden y ha completado una restauración aislada.',
-        'Aplica un flujo GitHub-first para publicar este portfolio.',
+        'Despliega con Dokploy los stacks Docker Compose de un VPS Oracle Ubuntu ARM64, desde un repositorio de infraestructura versionado sin secretos.',
+        'Inyecta la configuración como variables de entorno de Dokploy; cada stack incluye un .env.example en lugar de valores reales.',
+        'Publica este portfolio a partir de tags de Git mediante la API de Dokploy, con build, tests y verificación tras el despliegue en CI.',
+        'Genera automáticamente un dashboard de Homepage a partir de las rutas del proxy inverso con npm-homepage-discovery, una herramienta open source propia.',
+        'Combina Nginx Proxy Manager con Tailscale y DNS privado en Pi-hole para separar intencionadamente las vías de acceso.',
+        'Arranca los contenedores que dependen del almacenamiento solo cuando los montajes SMB/CIFS están listos, mediante un guard de systemd que falla de forma segura.',
+        'Monitoriza disponibilidad, host, DNS y salud de contenedores con señales independientes, y mantiene copias Restic cifradas de Vaultwarden con restauración probada.',
       ],
       decisions: [
+        'El proxy inverso y el DNS quedan fuera de Dokploy como stacks Compose normales, porque son la vía de acceso al propio Dokploy.',
         'La documentación pública explica controles y resultados sin direcciones, nombres privados ni inventario.',
         'Los servicios sensibles usan acceso por red privada en lugar de depender solo del inicio de sesión.',
         'La recuperación se trata como procedimiento probado, no como un comando de copia exitoso.',
@@ -339,6 +230,7 @@ export const featuredProjects = [
   project(
     {
       slug: 'quota-watch',
+      coverIndex: 1,
       name: 'quota-watch',
       type: { en: 'Independent developer tool', es: 'Herramienta independiente para desarrollo' },
       status: { en: 'Active development', es: 'Desarrollo activo' },
@@ -570,13 +462,7 @@ export const featuredProjects = [
   ),
 ]
 
-export const secondaryProjects = [
-  { name: 'Heat Distribution', stack: 'C++ · OpenMP · Raylib', href: 'https://github.com/IvanSevill/HeatDistribution' },
-  { name: 'USB-GPT', stack: 'Python · local LLM', href: 'https://github.com/IvanSevill/Usb-GPT' },
-  { name: 'AI Travel Assistant', stack: 'Python · Streamlit · Gemini', href: 'https://github.com/IvanSevill/AI-travel-assistant' },
-  { name: 'LensPort Extension', stack: 'JavaScript · OCR · Flask', href: 'https://github.com/IvanSevill/LensPortExtension' },
-  { name: 'Rock Paper Scissors', stack: 'React · FastAPI · MediaPipe', href: 'https://github.com/IvanSevill/RockPaperScissors' },
-]
+export const featuredProjects = FEATURED_PROJECT_SLUGS.map((slug) => projectEntries.find((item) => item.slug === slug))
 
 export function getProjectBySlug(slug) {
   return featuredProjects.find((item) => item.slug === slug)

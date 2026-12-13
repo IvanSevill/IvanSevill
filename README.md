@@ -1,53 +1,13 @@
-# Hi there, I'm Iván J. Sevillano 👋
+# Iván J. Sevillano
 
-<div align="center">
+I'm a Software Engineering student building developer tools, web applications, and personal infrastructure. My [portfolio](https://ivansevill.com) has more detailed project case studies in English and Spanish; use the language switch on the site.
 
-[![Linktree](https://img.shields.io/badge/Linktree-Visit_Profile-39E09B?style=for-the-badge&logo=linktree&logoColor=white)](https://linktr.ee/ivansevill)
-[![Portfolio](https://img.shields.io/badge/Portfolio-Visit_Site-2ea44f?style=for-the-badge&logo=googlechrome&logoColor=white)](https://ivansevill.com)<br>
-[![Instagram](https://img.shields.io/badge/Instagram-Follow_Me-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/ivansevill/)
-[![Email](https://img.shields.io/badge/Email-Contact_Me-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:ivansevillano2005@gmail.com)
+## Selected work
 
-</div>
+- [GymHub](https://ivansevill.com/projects/gymhub) — A responsive fitness web app with a FastAPI core, calendar and Fitbit integrations, analytics, and a separate Gemini assistant service. [Source code](https://github.com/IvanSevill/GymHub).
+- [Personal Cloud & Homelab](https://ivansevill.com/projects/personal-cloud-homelab) — A case study of private infrastructure, monitoring, encrypted backups, and an isolated restore test. This infrastructure has no public source repository.
+- [quota-watch](https://ivansevill.com/projects/quota-watch) — A local-first tool that reports Claude and Codex quota data with freshness and source information. [Source code](https://github.com/IvanSevill/quota-watch).
 
----
+## Contact
 
-
-### 👨‍💻 About Me
-
-> I consider myself a sociable person, someone who likes to work as a teammember and a nature-lover. On my free time, like to travel and play any kind of sports but mainly gym stuff.
-
-> So far I’m a **Software Engineering** student at the **University of Seville** with a passion for learning. I really enjoy getting out of my confort zone and challenging myself solving problems or creating projects.
-
----
-
-### 🛠️ Tech Stack & Tools
-
-<div align="center">
-  <img src="https://skillicons.dev/icons?i=java,python,react,html,css,js&theme=dark" />
-</div>
-
-<br />
-
----
-
-### 🎓 Education
-
-- **Degree in Software Engineering** – University of Seville (2023–Present)
-- **Bachelor’s in Pre-University Exams** – I.E.S. Lopez de Arenas (2021–2023)
-
----
-
-### 🌍 Language Skills
-
-- **Spanish** (Native)
-- **English** (C1) – Fluent in listening, reading, and writing
----
-
-### 🚀 Skills & Expertise
-
-- **Teaching**: Experience as a **Freelance Math and Programming Teacher**.
-- **Digital Skills**:
-  - Advanced in **Information and Data Literacy**, **Communication**, and **Problem Solving**.
-  - **Content Creation** & **Digital Safety** skills certified at an advanced level.
-
----
+Email me at [ivansevillano2005@gmail.com](mailto:ivansevillano2005@gmail.com).

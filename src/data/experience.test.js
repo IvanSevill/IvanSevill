@@ -38,6 +38,13 @@ describe('Experience milestones', () => {
   })
 })
 
+describe('Dathora', () => {
+  it('is flagged as a side project', () => {
+    expect(byId('dathora').sideProject).toBe(true)
+    expect(experienceMilestones.filter(({ sideProject }) => sideProject)).toHaveLength(1)
+  })
+})
+
 describe('Scheduled status policy', () => {
   it('uses Europe/Madrid date-only semantics at the start boundary', () => {
     expect(toMadridDateKey(new Date('2026-10-04T21:59:59Z'))).toBe('2026-10-04')

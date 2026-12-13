@@ -10,7 +10,7 @@ describe('Experience', () => {
   const markup = renderToStaticMarkup(<Experience />)
 
   it('shows the CV roles', () => {
-    expect(markup).toContain('Cofundador y Software Architect')
+    expect(markup).toContain('Cofundador (proyecto paralelo)')
     expect(markup).toContain('AWS Student Builder Group')
     expect(markup).toContain('MetaScope Consulting SL')
     expect(markup).not.toContain('Profesor particular voluntario')
@@ -28,8 +28,33 @@ describe('Experience', () => {
   })
 
   it('makes the title the link instead of a separate subtitle link', () => {
-    expect(markup).toMatch(/<h3><a[^>]*href="https:\/\/dathora.com"[^>]*>Cofundador y Software Architect<\/a><\/h3>/)
+    expect(markup).toMatch(/<h3><a[^>]*href="https:\/\/dathora.com"[^>]*>Cofundador \(proyecto paralelo\)<\/a><\/h3>/)
     expect(markup).not.toContain('↗')
     expect(markup).toMatch(/<a[^>]*href="https:\/\/metascope.es\/"[^>]*>Prácticas curriculares de IA<\/a>/)
+  })
+
+  it('drops the context row and legend', () => {
+    for (const label of ['AHORA', 'PASADO', 'FUTURO', 'trayectoria principal', 'rama paralela', 'experience-legend', 'timeline-context']) {
+      expect(markup).not.toContain(label)
+    }
+  })
+
+  it('shows one compact dates and place line per card', () => {
+    expect(markup).toContain('oct 2026 – actualidad · Sevilla, España')
+    expect(markup).toContain('2024–2025 · Veszprém, Hungría')
+  })
+
+  it('flags only the planned master with a status chip', () => {
+    expect(markup.match(/class="timeline-status"/g)).toHaveLength(1)
+    expect(markup).toContain('>Previsto<')
+    expect(markup).not.toContain('ACTUAL')
+  })
+
+  it('presents Dathora as a side project without HEAD emphasis', () => {
+    const dathora = markup.match(/<li[^>]*data-timeline-id="dathora"[^>]*>[\s\S]*?<\/li>/)[0]
+    expect(dathora).not.toContain('HEAD')
+    expect(dathora).not.toContain('timeline-card--current')
+    expect(dathora).toContain('junto a mis estudios')
+    expect(markup.match(/HEAD/g)).toHaveLength(2)
   })
 })

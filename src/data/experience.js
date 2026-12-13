@@ -59,6 +59,7 @@ export const experienceMilestones = [
     start: '2026-10-01',
     end: null,
     relationship: 'parallel',
+    sideProject: true,
     url: 'https://dathora.com',
     logo: '/logos/dathora.svg',
   },

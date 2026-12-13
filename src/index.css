@@ -643,6 +643,7 @@ section[id] {
 
 /* About: an editorial lead and open feature rows instead of a column of cards. */
 .about-section {
+  min-height: auto;
   background: radial-gradient(circle at 15% 40%, color-mix(in srgb, var(--accent-complement) 5%, transparent), transparent 48%);
 }
 

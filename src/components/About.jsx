@@ -6,11 +6,6 @@ const reveal = {
   show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
 }
 
-const list = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12 } },
-}
-
 export default function About() {
   const { t } = useTranslation()
   const reduceMotion = useReducedMotion()
@@ -67,22 +62,23 @@ export default function About() {
           </Motion.figure>
         </div>
 
-        <Motion.div
-          className="about-section__traits"
-          variants={list}
-          initial={reduceMotion ? false : 'hidden'}
-          whileInView="show"
-          viewport={{ once: true, amount: 0.1 }}
-        >
+        <div className="about-section__traits">
           {traits.map(({ title, description }) => (
-            <Motion.article key={title} variants={reveal} className="about-section__trait">
+            <Motion.article
+              key={title}
+              className="about-section__trait"
+              variants={reveal}
+              initial={reduceMotion ? false : 'hidden'}
+              whileInView="show"
+              viewport={{ once: true, amount: 0.1 }}
+            >
               <div>
                 <h3>{title}</h3>
                 <p>{description}</p>
               </div>
             </Motion.article>
           ))}
-        </Motion.div>
+        </div>
       </div>
     </section>
   )

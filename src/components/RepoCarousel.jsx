@@ -1,6 +1,14 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react'
 import githubRepos from '../data/githubRepos.json'
+import { featuredProjects } from '../data/projects'
+import { fetchLiveRepos, mergeLiveRepos, prefersReducedMotion, socialPreviewUrl } from '../data/liveRepos'
+
+const FEATURED_NAMES = new Set(
+  featuredProjects.map((project) => project.links?.github?.split('/').pop()?.toLowerCase()).filter(Boolean),
+)
+const AUTO_SCROLL_PX_PER_SECOND = 36
+const MANUAL_PAUSE_MS = 3000
 
 const LANGUAGE_COLORS = {
   Python: '#3572A5',
@@ -21,15 +29,129 @@ const languageColor = (name) => LANGUAGE_COLORS[name] ?? 'var(--text-secondary)'
 
 const formatMonth = (iso, locale) => new Intl.DateTimeFormat(locale === 'es' ? 'es-ES' : 'en-GB', { month: 'short', year: 'numeric' }).format(new Date(iso))
 
-export default function RepoCarousel({ locale = 'en', repos = githubRepos.repos }) {
-  const trackRef = useRef(null)
+function RepoCard({ repo, locale, hidden = false }) {
+  const [imageFailed, setImageFailed] = useState(false)
   const spanish = locale === 'es'
+  return (
+    <li className="repo-card" aria-hidden={hidden || undefined}>
+      <a href={repo.url} target="_blank" rel="noopener noreferrer" aria-label={`${repo.name} · GitHub`} tabIndex={hidden ? -1 : undefined}>
+        <span className="repo-card__media" aria-hidden="true">
+          {imageFailed ? (
+            <span className="repo-card__media-fallback">{repo.name.slice(0, 1).toUpperCase()}</span>
+          ) : (
+            <img src={socialPreviewUrl(repo.name)} alt="" loading="lazy" decoding="async" width="1200" height="600" onError={() => setImageFailed(true)} />
+          )}
+        </span>
+        <span className="repo-card__head">
+          <strong>{repo.name}</strong>
+          <ExternalLink size={15} aria-hidden="true" />
+        </span>
+        {repo.description && <span className="repo-card__description">{repo.description}</span>}
+
+        {repo.languages.length > 0 && (
+          <span className="repo-card__languages">
+            <span className="repo-card__language-bar" aria-hidden="true">
+              {repo.languages.map(({ name, share }) => (
+                <span key={name} style={{ width: `${share}%`, background: languageColor(name) }} />
+              ))}
+            </span>
+            <span className="repo-card__language-list">
+              {repo.languages.slice(0, 3).map(({ name, share }) => (
+                <span key={name}><i style={{ background: languageColor(name) }} aria-hidden="true" />{name} <small>{share}%</small></span>
+              ))}
+            </span>
+          </span>
+        )}
+
+        {repo.topics.length > 0 && (
+          <span className="repo-card__topics">
+            {repo.topics.slice(0, MAX_TOPICS).map((topic) => <span key={topic}>#{topic}</span>)}
+          </span>
+        )}
+
+        <span className="repo-card__updated">
+          {spanish ? 'Actualizado' : 'Updated'} {formatMonth(repo.pushedAt, locale)}
+        </span>
+      </a>
+    </li>
+  )
+}
+
+// Continuous auto-scroll over a track whose content is rendered twice, wrapping by one set width.
+function useAutoScroll(trackRef, enabled, pausedRef, resumeAtRef) {
+  useEffect(() => {
+    const track = trackRef.current
+    if (!enabled || !track) return undefined
+    let frame
+    let last = performance.now()
+    let position = track.scrollLeft
+    let wasPaused = true
+
+    const tick = (now) => {
+      const dt = Math.min(now - last, 64) / 1000
+      last = now
+      const paused = pausedRef.current || now < resumeAtRef.current
+      if (paused) {
+        wasPaused = true
+      } else {
+        if (wasPaused) position = track.scrollLeft
+        wasPaused = false
+        const cards = track.querySelectorAll('.repo-card')
+        const half = cards.length / 2
+        const loop = half >= 1 ? cards[half].offsetLeft - cards[0].offsetLeft : 0
+        if (loop > 0) {
+          position += AUTO_SCROLL_PX_PER_SECOND * dt
+          if (position >= loop) position -= loop
+          track.scrollLeft = position
+        }
+      }
+      frame = requestAnimationFrame(tick)
+    }
+    frame = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frame)
+  }, [trackRef, enabled, pausedRef, resumeAtRef])
+}
+
+export default function RepoCarousel({ locale = 'en', repos: initialRepos = githubRepos.repos, live = true }) {
+  const trackRef = useRef(null)
+  const pausedRef = useRef(false)
+  const resumeAtRef = useRef(0)
+  const spanish = locale === 'es'
+  const [repos, setRepos] = useState(initialRepos)
+  const [autoplay, setAutoplay] = useState(false)
+
+  useEffect(() => {
+    if (!live) return undefined
+    let cancelled = false
+    fetchLiveRepos().then((data) => {
+      const merged = data && mergeLiveRepos(initialRepos, data, FEATURED_NAMES)
+      if (!cancelled && merged?.length) setRepos(merged)
+    })
+    return () => { cancelled = true }
+  }, [live, initialRepos])
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return undefined
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setAutoplay(!prefersReducedMotion())
+    sync()
+    query.addEventListener('change', sync)
+    return () => query.removeEventListener('change', sync)
+  }, [])
+
+  const running = autoplay && repos.length > 1
+  useAutoScroll(trackRef, running, pausedRef, resumeAtRef)
+
+  const pause = () => { pausedRef.current = true }
+  const resume = () => { pausedRef.current = false }
+  const resumeLater = () => { pausedRef.current = false; resumeAtRef.current = performance.now() + MANUAL_PAUSE_MS }
 
   const scrollByCard = (direction) => {
     const track = trackRef.current
     if (!track) return
     const card = track.querySelector('.repo-card')
     const step = card ? card.getBoundingClientRect().width + 16 : track.clientWidth * 0.8
+    resumeAtRef.current = performance.now() + MANUAL_PAUSE_MS
     track.scrollBy({ left: direction * step, behavior: 'smooth' })
   }
 
@@ -57,43 +179,21 @@ export default function RepoCarousel({ locale = 'en', repos = githubRepos.repos 
         </div>
       </div>
 
-      <ul ref={trackRef} className="repo-carousel__track" aria-label={spanish ? 'Repositorios de GitHub' : 'GitHub repositories'} tabIndex={0}>
-        {repos.map((repo) => (
-          <li key={repo.name} className="repo-card">
-            <a href={repo.url} target="_blank" rel="noopener noreferrer" aria-label={`${repo.name} · GitHub`}>
-              <span className="repo-card__head">
-                <strong>{repo.name}</strong>
-                <ExternalLink size={15} aria-hidden="true" />
-              </span>
-              {repo.description && <span className="repo-card__description">{repo.description}</span>}
-
-              {repo.languages.length > 0 && (
-                <span className="repo-card__languages">
-                  <span className="repo-card__language-bar" aria-hidden="true">
-                    {repo.languages.map(({ name, share }) => (
-                      <span key={name} style={{ width: `${share}%`, background: languageColor(name) }} />
-                    ))}
-                  </span>
-                  <span className="repo-card__language-list">
-                    {repo.languages.slice(0, 3).map(({ name, share }) => (
-                      <span key={name}><i style={{ background: languageColor(name) }} aria-hidden="true" />{name} <small>{share}%</small></span>
-                    ))}
-                  </span>
-                </span>
-              )}
-
-              {repo.topics.length > 0 && (
-                <span className="repo-card__topics">
-                  {repo.topics.slice(0, MAX_TOPICS).map((topic) => <span key={topic}>#{topic}</span>)}
-                </span>
-              )}
-
-              <span className="repo-card__updated">
-                {spanish ? 'Actualizado' : 'Updated'} {formatMonth(repo.pushedAt, locale)}
-              </span>
-            </a>
-          </li>
-        ))}
+      <ul
+        ref={trackRef}
+        className={`repo-carousel__track${running ? ' repo-carousel__track--auto' : ''}`}
+        aria-label={spanish ? 'Repositorios de GitHub' : 'GitHub repositories'}
+        tabIndex={0}
+        onMouseEnter={pause}
+        onMouseLeave={resume}
+        onFocus={pause}
+        onBlur={resume}
+        onTouchStart={pause}
+        onTouchEnd={resumeLater}
+        onTouchCancel={resumeLater}
+      >
+        {repos.map((repo) => <RepoCard key={repo.name} repo={repo} locale={locale} />)}
+        {running && repos.map((repo) => <RepoCard key={`${repo.name}-loop`} repo={repo} locale={locale} hidden />)}
       </ul>
     </div>
   )

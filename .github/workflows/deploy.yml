@@ -1,4 +1,4 @@
-name: Deploy production tag
+name: Release check
 
 "on":
   push:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: portfolio-production
+  group: portfolio-release-check
   cancel-in-progress: false
 
 jobs:
@@ -30,6 +30,17 @@ jobs:
           [[ "$GITHUB_REF_NAME" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
           git fetch --no-tags origin main
           [[ "$(git rev-parse refs/remotes/origin/main)" == "$GITHUB_SHA" ]]
+
+      - name: Verify tag matches package.json version
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          tag_version="${GITHUB_REF_NAME#v}"
+          package_version="$(node -p 'require("./package.json").version')"
+          if [[ "$tag_version" != "$package_version" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version $package_version. Release with 'npm version'."
+            exit 1
+          fi
 
       - name: Set up Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
@@ -63,67 +74,4 @@ jobs:
         run: npm run lint
 
       - name: Build
-        env:
-          VITE_APP_VERSION: ${{ github.ref_name }}
-          VITE_APP_COMMIT: ${{ github.sha }}
         run: npm run build
-
-  deploy:
-    name: Deploy to VPS
-    needs: validate
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    environment:
-      name: Production
-      url: https://ivansevill.com
-    steps:
-      - name: Connect to Tailscale
-        uses: tailscale/github-action@d1b6cd204f8dceda5b3eaad7f1f767be390056cd # v4
-        with:
-          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
-          tags: tag:ci
-          ping: ${{ secrets.VPS_SSH_HOST }}
-
-      - name: Configure deployment SSH key
-        shell: bash
-        env:
-          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
-          VPS_SSH_KNOWN_HOSTS: ${{ secrets.VPS_SSH_KNOWN_HOSTS }}
-        run: |
-          set -Eeuo pipefail
-          install -d -m 0700 "$HOME/.ssh"
-          printf '%s\n' "$VPS_SSH_KEY" >"$HOME/.ssh/deploy_key"
-          chmod 0600 "$HOME/.ssh/deploy_key"
-          printf '%s\n' "$VPS_SSH_KNOWN_HOSTS" >"$HOME/.ssh/known_hosts"
-          chmod 0600 "$HOME/.ssh/known_hosts"
-
-      - name: Deploy verified release
-        shell: bash
-        env:
-          VPS_SSH_HOST: ${{ secrets.VPS_SSH_HOST }}
-          VPS_SSH_USER: ${{ secrets.VPS_SSH_USER }}
-        run: |
-          set -Eeuo pipefail
-          ssh \
-            -i "$HOME/.ssh/deploy_key" \
-            -o BatchMode=yes \
-            -o IdentitiesOnly=yes \
-            -o StrictHostKeyChecking=yes \
-            "$VPS_SSH_USER@$VPS_SSH_HOST" \
-            bash -s -- "$GITHUB_REF_NAME" "$GITHUB_SHA" <<'REMOTE'
-          set -Eeuo pipefail
-          readonly repo=/home/ivansevill/projects/portfolio
-          readonly release_tag=$1
-          readonly release_sha=$2
-
-          [[ -d "$repo/.git" ]]
-          [[ "$(git -C "$repo" symbolic-ref --quiet --short HEAD)" == "main" ]]
-          [[ -z "$(git -C "$repo" status --porcelain --untracked-files=normal)" ]]
-          git -C "$repo" fetch --no-tags origin main "refs/tags/$release_tag:refs/tags/$release_tag"
-          [[ "$(git -C "$repo" rev-parse refs/remotes/origin/main)" == "$release_sha" ]]
-          [[ "$(git -C "$repo" rev-parse "refs/tags/$release_tag^{commit}")" == "$release_sha" ]]
-          git -C "$repo" pull --ff-only origin main
-          "$repo/scripts/deploy-vps.sh" --deploy-tag "$release_tag" "$release_sha"
-          "$repo/scripts/verify-production.sh" --expected-sha "$release_sha"
-          REMOTE

@@ -65,11 +65,11 @@ function App() {
           </Suspense>
           <footer className="site-footer">
             <span>© {new Date().getFullYear()} Iván Jesús Sevillano Plaza. {isSpanish ? 'Todos los derechos reservados.' : 'All rights reserved.'}</span>
-            <code title={isSpanish ? 'Versión y commit desplegados' : 'Deployed version and commit'}>
+            <code title={isSpanish ? 'Versión desplegada' : 'Deployed version'}>
               {build.commitUrl ? (
-                <a href={build.commitUrl} target="_blank" rel="noreferrer">{build.version} · {build.commit}</a>
+                <>{build.version} · <a href={build.commitUrl} target="_blank" rel="noreferrer">{build.commit}</a></>
               ) : (
-                <>{build.version} · {build.commit}</>
+                build.version
               )}
             </code>
           </footer>

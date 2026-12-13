@@ -58,7 +58,7 @@ export default function Hero() {
           <Motion.p variants={reveal} className="hero-section__role font-light leading-relaxed">
             {t('hero.role')}
           </Motion.p>
-          <Motion.div variants={reveal} className="hero-section__actions flex flex-col gap-4 sm:flex-row">
+          <Motion.div variants={reveal} className="hero-section__actions flex flex-row gap-3 sm:gap-4">
             <a href="#projects" className="btn-primary group flex items-center justify-center gap-2">
               {t('hero.viewWork')}
               <span className="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>

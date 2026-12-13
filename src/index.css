@@ -1920,7 +1920,24 @@ section[id] {
   }
 
   .hero-section__actions > a {
-    width: 100%;
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    padding: 0.7rem 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    line-height: 1.25;
+    text-align: center;
+    justify-content: center;
+  }
+
+  .hero-section__actions > .btn-primary::before,
+  .hero-section__actions > .btn-primary::after {
+    content: none;
+  }
+
+  .hero-section__actions > .btn-primary > span {
+    display: none;
   }
 
   .section-heading h2 {

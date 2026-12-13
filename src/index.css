@@ -869,32 +869,6 @@ section[id] {
     rgba(0, 0, 0, 0.12);
 }
 
-.experience-legend {
-  max-width: 68rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem 1.5rem;
-  margin: -1.5rem auto 2rem;
-  color: var(--text-secondary);
-  font-size: 0.78rem;
-}
-
-.experience-legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.experience-legend i {
-  width: 2.3rem;
-  border-top: 2px solid var(--accent-primary);
-}
-
-.experience-legend .legend-dashed {
-  border-top-style: dashed;
-}
-
 .git-timeline {
   --timeline-rail-track: clamp(2.5rem, 6vw, 3.25rem);
   --timeline-branch-indent: clamp(1rem, 2.5vw, 1.75rem);
@@ -1197,18 +1171,6 @@ section[id] {
     0 16px 45px -38px color-mix(in srgb, var(--timeline-color) 75%, transparent);
 }
 
-.timeline-context {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  margin-bottom: 0.9rem;
-  color: var(--text-secondary);
-  font-size: 0.73rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 .timeline-status {
   padding: 0.13rem 0.35rem;
   border: 1px solid currentColor;
@@ -1345,36 +1307,16 @@ section[id] {
 }
 
 .timeline-card__meta {
-  padding: 0.35rem 0.6rem;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 0.2rem;
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-secondary);
-  font-size: 0.76rem;
-  white-space: nowrap;
-  align-self: flex-start;
-}
-
-.timeline-card__location {
-  margin: 0 0 0.75rem;
+  margin: 0.2rem 0 0;
   color: var(--text-secondary);
   font-size: 0.8rem;
 }
 
 .timeline-card__description {
-  margin: 0;
-  padding-left: 1.1rem;
+  margin: 0.7rem 0 0;
   color: var(--text-primary);
   font-size: 0.93rem;
-  line-height: 1.65;
-}
-
-.timeline-card__description li {
-  margin-bottom: 0.35rem;
-}
-
-.timeline-card__description li:last-child {
-  margin-bottom: 0;
+  line-height: 1.6;
 }
 
 .timeline-card__media {
@@ -1397,16 +1339,6 @@ section[id] {
     --timeline-branch-indent: 1rem;
     --timeline-branch-step: 0.7rem;
     --timeline-card-gap: 0.4rem;
-  }
-
-  .timeline-card__header {
-    flex-direction: column;
-  }
-
-  .timeline-card__meta {
-    align-self: flex-start;
-    max-width: 100%;
-    white-space: normal;
   }
 
   .timeline-card__description {

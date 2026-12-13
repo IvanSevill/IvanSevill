@@ -38,14 +38,10 @@ const DefaultCard = ({ item }) => {
   const lines = Array.isArray(item.description)
     ? item.description
     : item.description ? [item.description] : []
+  const details = [item.meta, item.location].filter(Boolean).join(' · ')
 
   return (
     <article className={`timeline-card ${item.planned ? 'timeline-card--planned' : ''} ${item.current ? 'timeline-card--current' : ''}`}>
-      <div className="timeline-context" aria-label={`${item.phaseLabel}, ${item.relationshipLabel}`}>
-        <span>{item.phaseLabel}</span>
-        <span>{item.relationshipLabel}</span>
-      </div>
-
       <div className="timeline-card__header">
         <div className="timeline-card__identity">
           {item.icon && ((item.logoUrl || item.url) ? (
@@ -68,17 +64,12 @@ const DefaultCard = ({ item }) => {
               {item.statusLabel && <span className="timeline-status">{item.statusLabel}</span>}
             </div>
             {item.subtitle && <p className="timeline-card__subtitle">{item.subtitle}</p>}
+            {details && <p className="timeline-card__meta">{details}</p>}
           </div>
         </div>
-        {item.meta && <p className="timeline-card__meta">{item.meta}</p>}
       </div>
 
-      {item.location && <p className="timeline-card__location">{item.location}</p>}
-      {lines.length > 0 && (
-        <ul className="timeline-card__description">
-          {lines.map((line, index) => <li key={index}>{line}</li>)}
-        </ul>
-      )}
+      {lines.map((line, index) => <p key={index} className="timeline-card__description">{line}</p>)}
       {item.image && (
         <div className="timeline-card__media">
           <img src={item.image} alt={item.title || ''} loading="lazy" decoding="async" />

@@ -10,14 +10,14 @@ const copy = {
   en: {
     back: 'Back to projects', overview: 'Overview', problem: 'Problem and motivation', features: 'Implemented features',
     architecture: 'Architecture and decisions', challenges: 'Technical challenges', media: 'Authentic project media',
-    lessons: 'Lessons learned', limitations: 'Current limitations', future: 'Future improvements', source: 'View source',
+    lessons: 'Lessons learned', limitations: 'Current limitations', future: 'Future improvements', source: 'View source', live: 'Live app', delivery: 'CI/CD',
     deployment: 'Deployment facts', stack: 'Actual stack', status: 'Status', role: 'Role', diagram: 'Architecture diagram for',
     assetUnavailable: 'Visual unavailable', caseStudy: 'Case study visual', close: 'Close project', openPage: 'Open full page',
   },
   es: {
     back: 'Volver a proyectos', overview: 'Resumen', problem: 'Problema y motivación', features: 'Funcionalidades implementadas',
     architecture: 'Arquitectura y decisiones', challenges: 'Retos técnicos', media: 'Material auténtico del proyecto',
-    lessons: 'Aprendizajes', limitations: 'Limitaciones actuales', future: 'Mejoras futuras', source: 'Ver código',
+    lessons: 'Aprendizajes', limitations: 'Limitaciones actuales', future: 'Mejoras futuras', source: 'Ver código', live: 'Ver aplicación', delivery: 'CI/CD',
     deployment: 'Datos de despliegue', stack: 'Stack real', status: 'Estado', role: 'Rol', diagram: 'Diagrama de arquitectura de',
     assetUnavailable: 'Recurso visual no disponible', caseStudy: 'Visual del caso de estudio', close: 'Cerrar proyecto', openPage: 'Abrir página completa',
   },
@@ -102,11 +102,18 @@ export default function ProjectDetailPage({ projectData, modal = false, onClose 
             <p className="project-eyebrow">{project.eyebrow}</p>
             <h1>{project.name}</h1>
             <p className="project-lede">{project.summary}</p>
-            {project.links.github && (
-              <a className="btn-primary" href={project.links.github} target="_blank" rel="noreferrer" aria-label={`${text.source}: ${project.name}`}>
-                <Github size={17} /> {text.source} <ExternalLink size={15} />
-              </a>
-            )}
+            <div className="project-hero-actions">
+              {project.links.github && (
+                <a className="btn-primary" href={project.links.github} target="_blank" rel="noreferrer" aria-label={`${text.source}: ${project.name}`}>
+                  <Github size={17} /> {text.source} <ExternalLink size={15} />
+                </a>
+              )}
+              {project.links.live && (
+                <a className="btn-primary" href={project.links.live} target="_blank" rel="noreferrer" aria-label={`${text.live}: ${project.name}`}>
+                  <ExternalLink size={17} /> {text.live}
+                </a>
+              )}
+            </div>
           </div>
           <figure className="project-hero-visual">
             <div className="project-visual-label" aria-hidden="true"><span>{project.slug}</span><span>01</span></div>
@@ -164,6 +171,15 @@ export default function ProjectDetailPage({ projectData, modal = false, onClose 
           )}
         </section>
         <DetailList number="04" title={text.challenges} items={project.challenges} />
+        {project.delivery?.items?.length > 0 && (
+          <section className="detail-section detail-delivery">
+            <div className="detail-section__heading"><span>CI</span><h2>{text.delivery}</h2></div>
+            {project.delivery.summary && <p>{project.delivery.summary}</p>}
+            <ul className="detail-list">
+              {project.delivery.items.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </section>
+        )}
 
         {remainingMedia.length > 0 && (
           <section className="detail-section project-media">

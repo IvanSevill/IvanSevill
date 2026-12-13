@@ -1419,7 +1419,10 @@ section[id] {
   gap: clamp(2rem, 6vw, 5rem);
 }
 
-.project-hero-copy .btn-primary {
+.project-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-top: 0.25rem;
 }
 

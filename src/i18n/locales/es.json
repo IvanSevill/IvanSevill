@@ -59,7 +59,8 @@
   "projects": {
     "title": "Proyectos Destacados",
     "caseStudy": "Ver caso de estudio",
-    "source": "Código fuente"
+    "source": "Código fuente",
+    "live": "Ver aplicación"
   },
   "timeMode": {
     "change": "Cambiar modo de color",

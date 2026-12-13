@@ -1,5 +1,5 @@
 import { motion as Motion } from 'framer-motion'
-import { Github } from 'lucide-react'
+import { ExternalLink, Github } from 'lucide-react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { featuredProjects, getLocalizedProject, projectPath } from '../data/projects'
@@ -51,6 +51,11 @@ export default function Projects() {
                     {project.links.github && (
                       <a href={project.links.github} target="_blank" rel="noreferrer" aria-label={`${t('projects.source')} · ${project.name}`}>
                         <Github size={17} aria-hidden="true" /> {t('projects.source')}
+                      </a>
+                    )}
+                    {project.links.live && (
+                      <a href={project.links.live} target="_blank" rel="noreferrer" aria-label={`${t('projects.live')} · ${project.name}`}>
+                        <ExternalLink size={17} aria-hidden="true" /> {t('projects.live')}
                       </a>
                     )}
                   </div>

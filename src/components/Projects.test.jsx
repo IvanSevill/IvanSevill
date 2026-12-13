@@ -37,7 +37,7 @@ describe('featured project case-study routes', () => {
     expect(markup).not.toContain('<dialog')
   })
 
-  it.each(['en', 'es'])('exposes only declared repository links, not invented demos, in %s', (language) => {
+  it.each(['en', 'es'])('exposes only declared repository and live links, in %s', (language) => {
     locale.language = language
     const markup = renderToStaticMarkup(<MemoryRouter><Projects /></MemoryRouter>)
     const cards = markup.match(/<article\b[^>]*class="project-card"[\s\S]*?<\/article>/g) ?? []
@@ -48,7 +48,11 @@ describe('featured project case-study routes', () => {
       if (project.links.github) {
         expect(cards[index]).toContain(`aria-label="${(language === 'es' ? es : en).projects.source} · ${project.name.replaceAll('&', '&amp;')}"`)
       }
-      expect(cards[index]).not.toMatch(/demo|live site/i)
+      const externalLinks = cards[index].match(/href="https:\/\/(?!github\.com)[^"]+"/g) ?? []
+      expect(externalLinks).toEqual(project.links.live ? [`href="${project.links.live}"`] : [])
+      if (project.links.live) {
+        expect(cards[index]).toContain(`aria-label="${(language === 'es' ? es : en).projects.live} · ${project.name.replaceAll('&', '&amp;')}"`)
+      }
     }
   })
 
@@ -64,6 +68,23 @@ describe('featured project case-study routes', () => {
       expect(markup).toContain(project.content[language].problem.replaceAll('&', '&amp;'))
       expect(markup).toContain(project.content[language].limitations[0].replaceAll('&', '&amp;'))
     }
+  })
+
+  it.each(['en', 'es'])('renders the live link on the case-study page and CI/CD only when delivery is filled in, in %s', (language) => {
+    locale.language = language
+    const render = (data) => renderToStaticMarkup(
+      <MemoryRouter><ProjectDetailPage projectData={data} /></MemoryRouter>,
+    )
+    const gymhub = featuredProjects.find((item) => item.slug === 'gymhub')
+    const markup = render(gymhub)
+    expect(markup).toContain(`href="${gymhub.links.live}"`)
+    expect(markup).toContain((language === 'es' ? es : en).projects.live)
+    expect(markup).not.toContain('CI/CD')
+
+    const filled = { ...gymhub, content: { ...gymhub.content, [language]: { ...gymhub.content[language], delivery: { items: ['Workflow runs lint and tests'] } } } }
+    const filledMarkup = render(filled)
+    expect(filledMarkup).toContain('CI/CD')
+    expect(filledMarkup).toContain('Workflow runs lint and tests')
   })
 
   it('does not intercept native card links or open a card-wide dialog', () => {

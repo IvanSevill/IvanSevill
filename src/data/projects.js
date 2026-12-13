@@ -5,6 +5,10 @@ export const FEATURED_PROJECT_SLUGS = [
   'aiss-miner',
 ]
 
+// Optional per-locale `delivery` block inside content.en / content.es, rendered as a "CI/CD" section
+// on the case-study page only when `delivery.items` is non-empty:
+//   delivery: { summary?: string, items: string[] }   // items: verifiable facts, e.g. workflow names and checks
+// Leave it as `null` (or omit it) to render nothing.
 const project = (shared, en, es) => ({ ...shared, content: { en, es } })
 
 const projectEntries = [
@@ -16,10 +20,10 @@ const projectEntries = [
       status: { en: 'Active development', es: 'Desarrollo activo' },
       role: { en: 'Creator and full-stack developer', es: 'Creador y desarrollador full-stack' },
       stack: ['React 19', 'TypeScript', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Google Calendar', 'Fitbit', 'Gemini', 'MCP'],
-      links: { github: 'https://github.com/IvanSevill/GymHub' },
+      links: { github: 'https://github.com/IvanSevill/GymHub', live: 'https://gym-hub-frontend-opal.vercel.app' },
       deployment: {
-        en: 'Designed as a responsive web application; deployment availability is not asserted here.',
-        es: 'Diseñada como aplicación web responsive; aquí no se afirma disponibilidad de despliegue.',
+        en: 'Public frontend deployed on Vercel; availability of the rest of the stack is not asserted here.',
+        es: 'Frontend público desplegado en Vercel; aquí no se afirma la disponibilidad del resto del stack.',
       },
       architectureImage: '/images/projects/gymhub/architecture.svg',
       media: [
@@ -54,6 +58,8 @@ const projectEntries = [
       ],
     },
     {
+      // TODO(owner): CI/CD placeholder, renders nothing until filled. Shape: { summary?, items: string[] }.
+      delivery: null,
       summary: 'A responsive React fitness platform with a FastAPI core, calendar and Fitbit integrations, analytics, and a separate Gemini assistant service backed by 27 MCP tools.',
       eyebrow: 'Personal fitness data platform',
       problem: 'Workout logs, calendar plans and wearable data live in separate systems. GymHub joins them into one single-user workspace that turns raw records into actionable training context.',
@@ -90,6 +96,8 @@ const projectEntries = [
       ],
     },
     {
+      // TODO(owner): CI/CD placeholder, renders nothing until filled. Shape: { summary?, items: string[] }.
+      delivery: null,
       summary: 'Plataforma web responsive de fitness con React, núcleo FastAPI, integraciones con Calendar y Fitbit, analítica y un servicio Gemini separado respaldado por 27 herramientas MCP.',
       eyebrow: 'Plataforma personal de datos de entrenamiento',
       problem: 'Los entrenamientos, la planificación y los datos del wearable viven en sistemas distintos. GymHub los reúne en un espacio personal que convierte registros en contexto útil para entrenar.',

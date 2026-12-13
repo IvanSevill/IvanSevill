@@ -2,11 +2,11 @@
 // Refreshes src/data/githubRepos.json from the public GitHub API at build time.
 // Fail-soft: when the API is unreachable or rate-limited, the committed snapshot is kept.
 import { readFile, writeFile } from 'node:fs/promises'
+import { isVisibleRepo } from '../src/data/repoFilters.js'
 
 const OWNER = 'IvanSevill'
 const OUTPUT = new URL('../src/data/githubRepos.json', import.meta.url)
 const FEATURED = new URL('../src/data/projects.js', import.meta.url)
-const EXCLUDED = new Set(['ivansevill', 'kaiprompt']) // profile repository and retired projects
 const MAX_LANGUAGES = 4
 
 const headers = {
@@ -40,7 +40,7 @@ export function toLanguageShares(bytesByLanguage) {
 async function main() {
   const featured = await featuredRepoNames()
   const repos = await github(`/users/${OWNER}/repos?per_page=100&type=owner&sort=pushed`)
-  const visible = repos.filter((repo) => !repo.fork && !repo.private && !EXCLUDED.has(repo.name.toLowerCase()) && !featured.has(repo.name.toLowerCase()))
+  const visible = repos.filter((repo) => isVisibleRepo(repo, featured))
 
   const items = await Promise.all(visible.map(async (repo) => ({
     name: repo.name,

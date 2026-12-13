@@ -19,6 +19,9 @@ describe('RepoCarousel', () => {
     expect(markup).not.toContain('#e')
     expect(markup).toContain('Python <small>80%</small>')
     expect(markup).toContain('Repositorio anterior')
+    expect(markup).toContain('loading="lazy"')
+    expect(markup).toContain('opengraph.githubassets.com/portfolio/IvanSevill/demo')
+    expect(markup).not.toContain('repo-carousel__track--auto')
   })
 
   it('renders nothing without repositories', () => {

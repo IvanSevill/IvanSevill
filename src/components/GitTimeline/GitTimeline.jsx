@@ -5,7 +5,7 @@ const DEFAULT_LANE_COLORS = ['var(--accent-primary)', 'var(--accent-complement)'
 const stateClass = (item) => `git-timeline__entry--${String(item.status || 'default').toLowerCase()}`
 
 const timelineRole = (item) => {
-  if (item.relationship === 'degree-branch' || (item.relationship == null && item.lane > 0)) return 'branch'
+  if (item.relationship === 'degree-branch' || item.relationship === 'parallel' || (item.relationship == null && item.lane > 0)) return 'branch'
   return 'main'
 }
 
@@ -48,10 +48,22 @@ const DefaultCard = ({ item }) => {
 
       <div className="timeline-card__header">
         <div className="timeline-card__identity">
-          {item.icon && <div className="timeline-card__icon">{item.icon}</div>}
+          {item.icon && ((item.logoUrl || item.url) ? (
+            <a className={`timeline-card__icon ${item.logoTone === 'light' ? 'timeline-card__icon--light' : ''}`.trim()} href={item.logoUrl || item.url} target="_blank" rel="noopener noreferrer" aria-label={item.logoLabel || item.linkLabel || item.subtitle}>
+              {item.icon}
+            </a>
+          ) : (
+            <div className={`timeline-card__icon ${item.logoTone === 'light' ? 'timeline-card__icon--light' : ''}`.trim()}>{item.icon}</div>
+          ))}
           <div className="timeline-card__heading">
             <div className="timeline-card__title-row">
-              {item.title && <h3>{item.title}</h3>}
+              {item.title && (
+                <h3>
+                  {item.url
+                    ? <a className="timeline-card__link" href={item.url} target="_blank" rel="noopener noreferrer" aria-label={item.linkLabel || item.title}>{item.title}</a>
+                    : item.title}
+                </h3>
+              )}
               <Badges item={item} />
               {item.statusLabel && <span className="timeline-status">{item.statusLabel}</span>}
             </div>

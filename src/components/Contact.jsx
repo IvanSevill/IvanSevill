@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion as Motion } from 'framer-motion';
-import { Mail, MapPin, ExternalLink, Instagram } from 'lucide-react';
+import { Mail, MapPin, ExternalLink, Instagram, Linkedin } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 const Contact = () => {
@@ -27,11 +27,11 @@ const Contact = () => {
                         initial={{ opacity: 0, x: -20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        className="card min-w-0 space-y-8"
+                        className="card min-w-0 flex flex-col items-center justify-center gap-8 text-center"
                     >
-                        <h3 className="text-2xl font-bold mb-6">{t('contact.info.title')}</h3>
+                        <h3 className="text-2xl font-bold">{t('contact.info.title')}</h3>
 
-                        <div className="contact-email-row flex items-center gap-4">
+                        <div className="contact-email-row flex flex-col items-center gap-3">
                             <div className="p-3 bg-blue-500/20 rounded-full text-blue-400">
                                 <Mail size={24} />
                             </div>
@@ -43,7 +43,7 @@ const Contact = () => {
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-4">
+                        <div className="flex flex-col items-center gap-3">
                             <div className="p-3 bg-purple-500/20 rounded-full text-purple-400">
                                 <MapPin size={24} />
                             </div>
@@ -66,6 +66,15 @@ const Contact = () => {
                         <div className="card text-center p-8 hover:border-[var(--accent-primary)] group">
                             <h3 className="text-2xl font-bold mb-4">{t('contact.connect')}</h3>
                             <div className="flex justify-center gap-4">
+                                <a
+                                    href="https://www.linkedin.com/in/iv%C3%A1n-jes%C3%BAs-sevillano-plaza-365b73328"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="p-4 bg-white/5 rounded-full hover:bg-blue-600 hover:scale-110 transition-all"
+                                    aria-label="LinkedIn"
+                                >
+                                    <Linkedin size={32} />
+                                </a>
                                 <a
                                     href="https://www.instagram.com/ivansevill/"
                                     target="_blank"

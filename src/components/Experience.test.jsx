@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import Experience from './Experience'
 
@@ -6,25 +6,30 @@ vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key) => key, i18n: { resolvedLanguage: 'es' } }),
 }))
 
-afterEach(() => vi.useRealTimers())
+describe('Experience', () => {
+  const markup = renderToStaticMarkup(<Experience />)
 
-describe('Experience descriptions', () => {
-  it('speaks about the confirmed internship as upcoming without claiming completed work', () => {
-    vi.useFakeTimers()
-    vi.setSystemTime(new Date('2026-09-29T12:00:00Z'))
-
-    const markup = renderToStaticMarkup(<Experience />)
-    expect(markup).toContain('Voy a empezar mis prácticas curriculares')
-    expect(markup).toContain('tengo muchas ganas de aprender')
-    expect(markup).toContain('me hizo volver a los fundamentos')
+  it('shows the CV roles', () => {
+    expect(markup).toContain('Cofundador y Software Architect')
+    expect(markup).toContain('AWS Student Builder Group')
+    expect(markup).toContain('MetaScope Consulting SL')
+    expect(markup).not.toContain('Profesor particular voluntario')
   })
 
-  it('drops the upcoming wording once the scheduled internship starts', () => {
-    vi.useFakeTimers()
-    vi.setSystemTime(new Date('2026-10-10T12:00:00Z'))
+  it('links Dathora and AWS to their websites in a new tab', () => {
+    expect(markup).toContain('href="https://dathora.com"')
+    expect(markup).toContain('href="https://private-portal-three.vercel.app/"')
+    expect(markup).toContain('rel="noopener noreferrer"')
+  })
 
-    const markup = renderToStaticMarkup(<Experience />)
-    expect(markup).not.toContain('Voy a empezar mis prácticas curriculares')
-    expect(markup).toContain('Mi objetivo en estas prácticas curriculares')
+  it('shows the organisation logos that are available', () => {
+    expect(markup).toContain('src="/logos/dathora.svg"')
+    expect(markup).toContain('src="/logos/aws-sbg.webp"')
+  })
+
+  it('makes the title the link instead of a separate subtitle link', () => {
+    expect(markup).toMatch(/<h3><a[^>]*href="https:\/\/dathora.com"[^>]*>Cofundador y Software Architect<\/a><\/h3>/)
+    expect(markup).not.toContain('↗')
+    expect(markup).toMatch(/<a[^>]*href="https:\/\/metascope.es\/"[^>]*>Prácticas curriculares de IA<\/a>/)
   })
 })

@@ -9,7 +9,7 @@
   },
   "hero": {
     "greeting": "HOLA, SOY",
-    "role": "Estudio Ingeniería del Software y desarrollo herramientas para programadores, aplicaciones web e infraestructura personal.",
+    "role": "Software Engineer centrado en Inteligencia Artificial e infraestructura cloud.",
     "viewWork": "Explorar casos de estudio",
     "contactMe": "Contáctame",
     "bootLine": {
@@ -19,26 +19,21 @@
       "night": "// modo nocturno activado"
     }
   },
-  "workPreview": {
-    "title": "El trabajo, de cerca",
-    "intro": "Tres casos de herramientas de desarrollo, aplicaciones web e integración de APIs.",
-    "allProjects": "Ver todos los proyectos"
-  },
   "about": {
     "title": "Sobre Mí",
-    "desc1": "Si tuviera que describirme con dos palabras sería algo parecido a",
+    "desc1": "Diez años jugando al balonmano en el equipo de mi pueblo me enseñaron a trabajar para el grupo, y así sigo enfocando la ingeniería. Si tuviera que resumirme, diría",
     "desc1_highlight": "\"aprendiz activo\"",
-    "desc1_cont": " —por eso de nunca dejar de aprender— y si tuviera que ser en una sola palabra sería",
+    "desc1_cont": " y",
     "desc2_highlight": "\"trabajador\"",
-    "desc2": "Soy una persona sociable acostumbrada a trabajar en entornos de equipo. Como amante de la naturaleza, disfruto pasar mi tiempo libre con amigos y dando largos paseos por la naturaleza.",
-    "growth": "Crecimiento Continuo",
-    "growthDesc": "Me encanta estar al día y enterarme de lo último en tecnología siempre que tengo tiempo disponible.",
-    "team": "Trabajo en Equipo",
-    "teamDesc": "Las personas de mi alrededor me califican como una persona con una mentalidad abierta, dado que valoro mucho la comunicación y los deportes en grupo. No hay cosa más gratificante que una victoria compartida.",
-    "passions": "Pasiones",
-    "passionsDesc": "Amante de la naturaleza, entusiasta del ejercicio físico y apasionado de la tecnología.",
-    "travel": "Entusiasta de los Viajes",
-    "travelDesc": "Por el momento acumulo 19 países, ¡y con el objetivo de seguir ampliando horizontes! No hay cosa que me guste más que salir de mi zona de confort.",
+    "desc2": "Hoy cofundo Dathora, una startup de IA y datos para pymes, mientras termino Ingeniería del Software y desarrollo mi TFG en torno a la programación agéntica.",
+    "growth": "Deporte y disciplina",
+    "growthDesc": "Una década de balonmano me enseñó a jugar para el equipo. Hoy entreno running y gimnasio, que me mantienen constante y disciplinado.",
+    "team": "Trabajo en equipo",
+    "teamDesc": "Ya sea en una startup de tres socios o en el AWS Student Builder Group, disfruto convirtiendo un objetivo compartido en una victoria compartida.",
+    "passions": "Naturaleza",
+    "passionsDesc": "Disfruto pasando tiempo en la naturaleza, sobre todo cerca del mar, donde consigo desconectar.",
+    "travel": "Viajes",
+    "travelDesc": "Un año completo de Erasmus en Hungría e intercambios Erasmus+ en Letonia y Lituania me enseñaron a adaptarme rápido a nuevas culturas y entornos.",
     "imageAlt": "Iván trabajando con un portátil"
   },
   "experience": {
@@ -47,22 +42,24 @@
   "education": {
     "title": "Educación y Certificaciones",
     "degree": "Grado en Ingeniería del Software (en curso)",
-    "bachelor": "Bachillerato (Preparación EBAU)",
     "university": "Universidad de Sevilla",
-    "school": "I.E.S. López de Arenas",
     "degreePeriod": "2023 – actualidad",
-    "degreeField": "Área de estudio: Tecnologías de la Información y la Comunicación",
-    "degreeFocus": "Enfoque en desarrollo de software y principios de ingeniería",
-    "bachelorDetail": "Preparación preuniversitaria centrada en ciencias técnicas.",
+    "degreeField": "Nota media: 8,35 / 10",
+    "degreeFocus": "TFG: GymHub, comparando el desarrollo tradicional con métodos de programación agéntica",
     "dataScience": "Introducción a la ciencia de datos",
     "networks": "CCNA: Introducción a las redes",
     "computerSecurity": "Seguridad informática",
     "education": "Educación",
-    "certifications": "Certificaciones"
+    "certifications": "Certificaciones",
+    "languages": "Idiomas",
+    "spanish": "Español",
+    "native": "Nativo",
+    "english": "Inglés"
   },
   "projects": {
     "title": "Proyectos Destacados",
-    "caseStudy": "Ver caso de estudio"
+    "caseStudy": "Ver caso de estudio",
+    "source": "Código fuente"
   },
   "timeMode": {
     "change": "Cambiar modo de color",

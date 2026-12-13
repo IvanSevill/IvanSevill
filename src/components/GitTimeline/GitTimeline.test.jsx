@@ -24,30 +24,29 @@ const entryMarkup = (id) => markup.match(
   new RegExp(`<li[^>]*data-timeline-id="${id}"[^>]*>[\\s\\S]*?</li>`),
 )?.[0] || ''
 const branchGroupStart = markup.indexOf('<li class="git-timeline__branch-group"')
-const branchGroupEnd = markup.indexOf('data-timeline-id="freelance"')
-const branchGroupMarkup = markup.slice(branchGroupStart, branchGroupEnd)
+const branchGroupMarkup = markup.slice(branchGroupStart)
 
 describe('GitTimeline Experience contract', () => {
   it('keeps the integration newest-first', () => {
     expect(experienceSource).toMatch(/<GitTimeline[^>]*order="desc"/)
-    expect(markup.indexOf('data-timeline-id="master"')).toBeLessThan(markup.indexOf('data-timeline-id="metascope"'))
-    expect(markup.indexOf('data-timeline-id="metascope"')).toBeLessThan(markup.indexOf('data-timeline-id="erasmus"'))
-    expect(markup.indexOf('data-timeline-id="erasmus"')).toBeLessThan(markup.indexOf('data-timeline-id="seville"'))
-    expect(markup.indexOf('data-timeline-id="seville"')).toBeLessThan(markup.indexOf('data-timeline-id="freelance"'))
+    const order = ['master', 'aws', 'metascope', 'dathora', 'erasmus', 'seville']
+      .map((id) => markup.indexOf(`data-timeline-id="${id}"`))
+    expect(order.every((position) => position >= 0)).toBe(true)
+    expect([...order].sort((x, y) => x - y)).toEqual(order)
   })
 
-  it('groups both degree branches on one shared secondary rail', () => {
+  it('groups every parallel role on one shared secondary rail anchored on the degree', () => {
     expect(entryMarkup('master')).toContain('data-timeline-role="main"')
     expect(markup.match(/data-timeline-role="branch-group"/g)).toHaveLength(1)
     expect(markup.match(/git-timeline__shared-branch-rail/g)).toHaveLength(1)
-    expect(branchGroupMarkup).toContain('data-branch-count="2"')
+    expect(branchGroupMarkup).toContain('data-branch-count="4"')
     expect(branchGroupMarkup).toContain('data-branch-anchor="seville"')
-    expect(branchGroupMarkup).toContain('data-timeline-id="metascope"')
-    expect(branchGroupMarkup).toContain('data-timeline-id="erasmus"')
-    expect(branchGroupMarkup).toContain('data-timeline-id="seville"')
+    for (const id of ['aws', 'metascope', 'dathora', 'erasmus']) {
+      expect(branchGroupMarkup).toContain(`data-timeline-id="${id}"`)
+    }
     expect(branchGroupMarkup).toContain('git-timeline__branch-anchor-content')
-    expect(branchGroupMarkup.match(/data-timeline-role="branch"/g)).toHaveLength(2)
-    expect(branchGroupMarkup.match(/git-timeline__branch-connection/g)).toHaveLength(2)
+    expect(branchGroupMarkup.match(/data-timeline-role="branch"/g)).toHaveLength(4)
+    expect(branchGroupMarkup.match(/git-timeline__branch-connection/g)).toHaveLength(4)
   })
 
   it('bounds the shared rail with one upper and one lower junction', () => {
@@ -56,13 +55,9 @@ describe('GitTimeline Experience contract', () => {
     expect(markup).not.toContain('git-timeline__branch-path')
   })
 
-  it('connects tutoring directly to the main rail without branch connectors', () => {
-    expect(entryMarkup('freelance')).toContain('data-timeline-role="main"')
-    expect(entryMarkup('freelance')).toContain('git-timeline__rail')
-    expect(entryMarkup('freelance')).not.toContain('git-timeline__branch-connection')
-    expect(entryMarkup('freelance')).not.toContain('git-timeline__shared-branch-rail')
-    expect(branchGroupMarkup).not.toContain('data-timeline-id="freelance"')
-    expect(experienceMilestones.find(({ id }) => id === 'freelance')?.relationship).toBe('independent')
+  it('treats the parallel startup role as a branch, not the main rail', () => {
+    expect(entryMarkup('dathora')).toContain('data-timeline-role="branch"')
+    expect(experienceMilestones.find(({ id }) => id === 'dathora')?.relationship).toBe('parallel')
   })
 
   it('uses one grid contract for both rails, junctions, and card connections', () => {

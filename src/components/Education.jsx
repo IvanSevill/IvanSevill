@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion as Motion } from 'framer-motion';
-import { GraduationCap, Award } from 'lucide-react';
+import { GraduationCap, Award, Languages } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
 const Education = () => {
@@ -15,12 +15,6 @@ const Education = () => {
                 t('education.degreeField'),
                 t('education.degreeFocus')
             ]
-        },
-        {
-            degree: t('education.bachelor'),
-            institution: t('education.school'),
-            period: "2021 – 2023",
-            details: [t('education.bachelorDetail')]
         }
     ];
 
@@ -84,6 +78,14 @@ const Education = () => {
                                 </Motion.div>
                             ))}
                         </div>
+
+                        <h3 className="text-2xl font-bold mt-12 mb-6 flex items-center gap-3">
+                            <Languages className="text-[var(--accent-primary)]" /> {t('education.languages')}
+                        </h3>
+                        <ul className="card flex flex-wrap gap-6">
+                            <li><strong>{t('education.spanish')}</strong> <span className="text-gray-400">· {t('education.native')}</span></li>
+                            <li><strong>{t('education.english')}</strong> <span className="text-gray-400">· C1</span></li>
+                        </ul>
                     </div>
 
                     {/* Certifications Column */}

@@ -59,7 +59,8 @@
   "projects": {
     "title": "Featured Projects",
     "caseStudy": "Read case study",
-    "source": "Source code"
+    "source": "Source code",
+    "live": "Live app"
   },
   "timeMode": {
     "change": "Change color mode",

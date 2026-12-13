@@ -19,9 +19,22 @@ describe('RepoCarousel', () => {
     expect(markup).not.toContain('#e')
     expect(markup).toContain('Python <small>80%</small>')
     expect(markup).toContain('Repositorio anterior')
-    expect(markup).toContain('loading="lazy"')
-    expect(markup).toContain('opengraph.githubassets.com/portfolio/IvanSevill/demo')
+    expect(markup).toContain('main.py')
+    expect(markup).not.toContain('opengraph.githubassets.com')
     expect(markup).not.toContain('repo-carousel__track--auto')
+  })
+
+  it('draws a stack-based cover that differs between repositories', () => {
+    const other = { ...sample[0], name: 'other', languages: [{ name: 'Java', share: 100 }] }
+    const markup = renderToStaticMarkup(<RepoCarousel repos={[sample[0], other]} live={false} />)
+    expect(markup).toContain('Main.java')
+    expect(markup).toContain('#3572A5')
+    expect(markup).toContain('#b07219')
+  })
+
+  it('falls back to a README cover when a repository has no languages', () => {
+    const bare = { ...sample[0], languages: [] }
+    expect(renderToStaticMarkup(<RepoCarousel repos={[bare]} live={false} />)).toContain('README.md')
   })
 
   it('renders nothing without repositories', () => {

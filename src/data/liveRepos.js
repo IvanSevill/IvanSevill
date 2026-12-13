@@ -51,4 +51,3 @@ export function prefersReducedMotion(matchMedia = globalThis.matchMedia) {
   return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-export const socialPreviewUrl = (name) => `https://opengraph.githubassets.com/portfolio/${GITHUB_OWNER}/${name}`

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react'
 import githubRepos from '../data/githubRepos.json'
 import { featuredProjects } from '../data/projects'
-import { fetchLiveRepos, mergeLiveRepos, prefersReducedMotion, socialPreviewUrl } from '../data/liveRepos'
+import { fetchLiveRepos, mergeLiveRepos, prefersReducedMotion } from '../data/liveRepos'
 
 const FEATURED_NAMES = new Set(
   featuredProjects.map((project) => project.links?.github?.split('/').pop()?.toLowerCase()).filter(Boolean),
@@ -27,21 +27,96 @@ const MAX_TOPICS = 4
 
 const languageColor = (name) => LANGUAGE_COLORS[name] ?? 'var(--text-secondary)'
 
+const ENTRY_FILES = {
+  Python: 'main.py',
+  JavaScript: 'index.js',
+  TypeScript: 'index.ts',
+  Java: 'Main.java',
+  Go: 'main.go',
+  'C++': 'main.cpp',
+  C: 'main.c',
+  CSS: 'styles.css',
+  HTML: 'index.html',
+  Kotlin: 'Main.kt',
+  Shell: 'run.sh',
+  Dockerfile: 'Dockerfile',
+}
+const COVER_LINES = 7
+const NEUTRAL_INK = 'rgba(255, 255, 255, 0.16)'
+
+// Deterministic PRNG so each repository always gets the same cover.
+function seededRandom(text) {
+  let seed = 0
+  for (const char of text) seed = Math.imul(seed ^ char.charCodeAt(0), 2654435761) >>> 0
+  return () => {
+    seed = (seed + 0x6d2b79f5) >>> 0
+    let t = Math.imul(seed ^ (seed >>> 15), seed | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+// Abstract "code" lines tinted by the repository's language shares.
+function buildCoverLines(repo) {
+  const random = seededRandom(repo.name)
+  const pickInk = () => {
+    let roll = random() * 100
+    for (const { name, share } of repo.languages) {
+      roll -= share
+      if (roll <= 0) return languageColor(name)
+    }
+    return NEUTRAL_INK
+  }
+  let indent = 0
+  return Array.from({ length: COVER_LINES }, () => {
+    indent = Math.max(0, Math.min(3, indent + Math.floor(random() * 3) - 1))
+    let x = 34 + indent * 14
+    const segments = []
+    const count = 1 + Math.floor(random() * 3)
+    for (let i = 0; i < count && x < 280; i += 1) {
+      const width = Math.min(18 + Math.floor(random() * 58), 292 - x)
+      segments.push({ x, width, ink: random() < 0.55 ? pickInk() : NEUTRAL_INK })
+      x += width + 7
+    }
+    return segments
+  })
+}
+
+function RepoCover({ repo }) {
+  const primary = repo.languages[0]?.name
+  const accent = primary ? languageColor(primary) : 'var(--accent-primary)'
+  const file = ENTRY_FILES[primary] ?? 'README.md'
+  const lines = buildCoverLines(repo)
+  return (
+    <span className="repo-card__cover" style={{ '--cover-ink': accent }} aria-hidden="true">
+      <svg viewBox="0 0 320 150" role="presentation" focusable="false">
+        <circle cx="16" cy="15" r="3.5" fill="#ff5f57" opacity="0.7" />
+        <circle cx="28" cy="15" r="3.5" fill="#febc2e" opacity="0.7" />
+        <circle cx="40" cy="15" r="3.5" fill="#28c840" opacity="0.7" />
+        <rect x="56" y="6" width={file.length * 6.4 + 18} height="18" rx="3" fill="rgba(255, 255, 255, 0.06)" />
+        <rect x="56" y="22" width={file.length * 6.4 + 18} height="2" fill={accent} />
+        <text x="65" y="19" className="repo-card__cover-file">{file}</text>
+        {lines.map((segments, row) => (
+          <g key={row}>
+            <text x="12" y={50 + row * 14} className="repo-card__cover-gutter">{row + 1}</text>
+            {segments.map(({ x, width, ink }) => (
+              <rect key={x} x={x} y={44 + row * 14} width={width} height="6" rx="3" fill={ink} />
+            ))}
+          </g>
+        ))}
+      </svg>
+    </span>
+  )
+}
+
 const formatMonth = (iso, locale) => new Intl.DateTimeFormat(locale === 'es' ? 'es-ES' : 'en-GB', { month: 'short', year: 'numeric' }).format(new Date(iso))
 
 function RepoCard({ repo, locale, hidden = false }) {
-  const [imageFailed, setImageFailed] = useState(false)
   const spanish = locale === 'es'
   return (
     <li className="repo-card" aria-hidden={hidden || undefined}>
       <a href={repo.url} target="_blank" rel="noopener noreferrer" aria-label={`${repo.name} · GitHub`} tabIndex={hidden ? -1 : undefined}>
-        <span className="repo-card__media" aria-hidden="true">
-          {imageFailed ? (
-            <span className="repo-card__media-fallback">{repo.name.slice(0, 1).toUpperCase()}</span>
-          ) : (
-            <img src={socialPreviewUrl(repo.name)} alt="" loading="lazy" decoding="async" width="1200" height="600" onError={() => setImageFailed(true)} />
-          )}
-        </span>
+        <RepoCover repo={repo} />
         <span className="repo-card__head">
           <strong>{repo.name}</strong>
           <ExternalLink size={15} aria-hidden="true" />

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { EXCLUDED_REPOS, isVisibleRepo } from './repoFilters'
-import { CACHE_KEY, fetchLiveRepos, mergeLiveRepos, prefersReducedMotion, socialPreviewUrl } from './liveRepos'
+import { CACHE_KEY, fetchLiveRepos, mergeLiveRepos, prefersReducedMotion } from './liveRepos'
 
 const live = (name, extra = {}) => ({
   name, description: `${name} desc`, html_url: `https://github.com/IvanSevill/${name}`, homepage: '',
@@ -67,9 +67,5 @@ describe('motion and images', () => {
     expect(prefersReducedMotion(() => ({ matches: true }))).toBe(true)
     expect(prefersReducedMotion(() => ({ matches: false }))).toBe(false)
     expect(prefersReducedMotion(undefined)).toBe(false)
-  })
-
-  it('builds the GitHub social preview url', () => {
-    expect(socialPreviewUrl('demo')).toBe('https://opengraph.githubassets.com/portfolio/IvanSevill/demo')
   })
 })

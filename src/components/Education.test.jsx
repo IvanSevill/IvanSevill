@@ -40,7 +40,7 @@ describe('education in both languages', () => {
     locale.language = language
     const markup = renderToStaticMarkup(<Education />)
 
-    expect(markup).toMatch(/class="grid grid-cols-1 md:grid-cols-2 gap-8"/)
+    expect(markup).toMatch(/class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12"/)
     expect(markup).toMatch(/class="flex flex-wrap justify-between items-start gap-2 mb-2"/)
     expect(markup).toMatch(/class="card py-4 px-6 flex flex-wrap items-center justify-between gap-2 /)
     expect(markup).toContain('Cisco Networking Academy')

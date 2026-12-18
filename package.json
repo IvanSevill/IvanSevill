@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "repos": "node scripts/fetch-github-repos.mjs",
-    "prebuild": "node scripts/fetch-github-repos.mjs",
+    "prebuild": "node scripts/fetch-github-repos.mjs && node scripts/fetch-project-readmes.mjs",
+    "readmes": "node scripts/fetch-project-readmes.mjs",
     "build": "vite build",
     "lint": "eslint .",
     "test": "vitest run",

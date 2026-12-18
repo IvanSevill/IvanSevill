@@ -1,69 +1,83 @@
-import { readFileSync } from 'node:fs'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import snapshots from './projectSnapshots.json'
 import {
   FEATURED_PROJECT_SLUGS,
+  FEATURED_REPO_NAMES,
   featuredProjects,
   getLocalizedProject,
   getProjectBySlug,
+  hasProjectPage,
   projectPath,
 } from './projects'
 
-const projectsSource = readFileSync(new URL('../components/Projects.jsx', import.meta.url), 'utf8')
-const detailSource = readFileSync(new URL('../pages/ProjectDetailPage.jsx', import.meta.url), 'utf8')
-
-describe('featured project data', () => {
-  it('contains exactly the four evidence-backed stable slugs', () => {
-    expect(featuredProjects.map((project) => project.slug)).toEqual(FEATURED_PROJECT_SLUGS)
-    expect(new Set(FEATURED_PROJECT_SLUGS).size).toBe(4)
-    expect(FEATURED_PROJECT_SLUGS).not.toContain('kaiprompt')
-  })
-
-  it.each(FEATURED_PROJECT_SLUGS)('resolves %s with complete localized route data', (slug) => {
-    const project = getProjectBySlug(slug)
-    const english = getLocalizedProject(project, 'en-US')
-    const spanish = getLocalizedProject(project, 'es-ES')
-
-    expect(projectPath(slug)).toBe(`/projects/${slug}`)
-    expect(english.summary).toBeTruthy()
-    expect(spanish.summary).toBeTruthy()
-    expect(project.architectureImage).toContain(`/projects/${slug}/architecture.svg`)
-    expect(project.stack.length).toBeGreaterThan(2)
-    expect(english.features.length).toBeGreaterThan(2)
-    expect(english.limitations.length).toBeGreaterThan(1)
-    expect(english.type).toBeTruthy()
-    expect(spanish.type).toBeTruthy()
-    expect(spanish.type).not.toBe(english.type)
-    expect(existsSync(new URL(`../../public${project.architectureImage}`, import.meta.url))).toBe(true)
-    for (const media of project.media) {
-      expect(existsSync(new URL(`../../public${media.src}`, import.meta.url))).toBe(true)
-    }
-  })
-
-  it('has no pending captures and all media files exist', () => {
-    const pending = featuredProjects.flatMap((project) => project.pendingMedia ?? [])
-    expect(pending).toEqual([])
+describe('featured project config', () => {
+  it('uses unique slugs and an existing hand-picked image for every entry', () => {
+    expect(new Set(FEATURED_PROJECT_SLUGS).size).toBe(featuredProjects.length)
     for (const project of featuredProjects) {
-      for (const media of project.media) {
-        expect(existsSync(new URL(`../../public${media.src}`, import.meta.url))).toBe(true)
-      }
+      expect(existsSync(new URL(`../../public${project.image.src}`, import.meta.url))).toBe(true)
+      expect(project.image.alt.en).toBeTruthy()
+      expect(project.image.alt.es).toBeTruthy()
     }
   })
 
-  it('uses existing authentic assets as visible project covers without publishing pending placeholders', () => {
-    expect(projectsSource).not.toContain('project-card-visual')
-    expect(detailSource).toContain('className="project-hero-visual"')
-    expect(detailSource).not.toContain('pending-media-card')
+  it.each(['en', 'es'])('gives every card a description and tags in %s', (language) => {
+    for (const project of featuredProjects) {
+      const localized = getLocalizedProject(project, language, snapshots)
+      expect(localized.summary).toBeTruthy()
+      expect(localized.tags.length).toBeGreaterThan(0)
+      expect(localized.image.alt).toBe(project.image.alt[language])
+    }
+  })
+
+  it('takes description and topics from the GitHub snapshot unless the entry overrides them', () => {
+    const fake = { slug: 'demo', repo: 'IvanSevill/demo', image: { src: '/x.webp', alt: { en: 'x', es: 'x' } } }
+    const snapshot = { demo: { description: 'From GitHub', topics: ['cli'], html: '<p>hi</p>' } }
+    expect(getLocalizedProject(fake, 'es', snapshot)).toMatchObject({
+      name: 'demo', summary: 'From GitHub', tags: ['cli'], readmeHtml: '<p>hi</p>',
+      links: { github: undefined }, hasPage: true,
+    })
+    const published = { demo: { ...snapshot.demo, public: true, branch: 'master' } }
+    expect(getLocalizedProject(fake, 'es', published)).toMatchObject({
+      links: { github: 'https://github.com/IvanSevill/demo' }, readmeBranch: 'master',
+    })
+    const overridden = { ...fake, description: { en: 'Mine', es: 'Mío' }, tags: ['own'] }
+    expect(getLocalizedProject(overridden, 'es', snapshot)).toMatchObject({ summary: 'Mío', tags: ['own'] })
+  })
+
+  it('points GymHub at the organization and renders its profile README', () => {
+    const gymhub = getLocalizedProject(getProjectBySlug('gymhub'), 'en', snapshots)
+    expect(gymhub.links.github).toBe('https://github.com/gymhub-org')
+    expect(gymhub.readme).toBe('profile/README.md')
+    expect(gymhub.readmeHtml).toContain('GymHub')
+  })
+
+  it('only gives a page and a source link to repositories the build could read', () => {
+    for (const project of featuredProjects.filter((item) => item.repo && snapshots[item.slug]?.public)) {
+      expect(hasProjectPage(project, snapshots)).toBe(true)
+    }
+    const homelab = getLocalizedProject(getProjectBySlug('personal-cloud-homelab'), 'en', snapshots)
+    expect(homelab.repo).toBe('IvanSevill/infra')
+    expect(homelab.hasPage).toBe(false)
+    expect(homelab.links.github).toBeUndefined()
+  })
+
+  it('serves GymHub from its own domain', () => {
+    expect(getProjectBySlug('gymhub').live).toBe('https://gymhub.ivansevill.com')
+  })
+
+  it('keeps featured repositories out of the carousel', () => {
+    expect(FEATURED_REPO_NAMES).toEqual(new Set(['.github', 'infra', 'quota-watch', 'aiss-miner']))
   })
 
   it('returns undefined for unknown project slugs', () => {
     expect(getProjectBySlug('not-a-project')).toBeUndefined()
   })
 
-  it('represents every internal detail route in the sitemap', () => {
+  it('lists exactly the project pages in the sitemap', () => {
     const sitemap = readFileSync(new URL('../../public/sitemap.xml', import.meta.url), 'utf8')
-    for (const slug of FEATURED_PROJECT_SLUGS) {
-      expect(sitemap).toContain(`https://ivansevill.com${projectPath(slug)}`)
+    for (const project of featuredProjects) {
+      expect(sitemap.includes(`https://ivansevill.com${projectPath(project.slug)}<`)).toBe(hasProjectPage(project, snapshots))
     }
   })
 })

@@ -19,22 +19,22 @@ describe('RepoCarousel', () => {
     expect(markup).not.toContain('#e')
     expect(markup).toContain('Python <small>80%</small>')
     expect(markup).toContain('Repositorio anterior')
-    expect(markup).toContain('main.py')
-    expect(markup).not.toContain('opengraph.githubassets.com')
+    expect(markup).not.toContain('main.py')
     expect(markup).not.toContain('repo-carousel__track--auto')
   })
 
-  it('draws a stack-based cover that differs between repositories', () => {
-    const other = { ...sample[0], name: 'other', languages: [{ name: 'Java', share: 100 }] }
-    const markup = renderToStaticMarkup(<RepoCarousel repos={[sample[0], other]} live={false} />)
-    expect(markup).toContain('Main.java')
-    expect(markup).toContain('#3572A5')
-    expect(markup).toContain('#b07219')
+  it('splits the card border by language share around the perimeter', () => {
+    const markup = renderToStaticMarkup(<RepoCarousel repos={sample} live={false} />)
+    expect(markup).toContain('class="repo-card__border"')
+    expect(markup).toContain('stroke="#3572A5" stroke-dasharray="80 20" stroke-dashoffset="0"')
+    expect(markup).toContain('stroke="#663399" stroke-dasharray="20 80" stroke-dashoffset="-80"')
   })
 
-  it('falls back to a README cover when a repository has no languages', () => {
+  it('fills the uncounted remainder in a neutral ink and skips the border without languages', () => {
+    const partial = { ...sample[0], languages: [{ name: 'Java', share: 90 }] }
+    expect(renderToStaticMarkup(<RepoCarousel repos={[partial]} live={false} />)).toContain('stroke-dasharray="10 90" stroke-dashoffset="-90"')
     const bare = { ...sample[0], languages: [] }
-    expect(renderToStaticMarkup(<RepoCarousel repos={[bare]} live={false} />)).toContain('README.md')
+    expect(renderToStaticMarkup(<RepoCarousel repos={[bare]} live={false} />)).not.toContain('repo-card__border')
   })
 
   it('renders nothing without repositories', () => {

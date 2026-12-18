@@ -24,7 +24,7 @@ async function github(path) {
 async function featuredRepoNames() {
   const source = await readFile(FEATURED, 'utf8')
   return new Set(
-    [...source.matchAll(/github\.com\/IvanSevill\/([\w.-]+)/g)].map(([, name]) => name.toLowerCase()),
+    [...source.matchAll(/IvanSevill\/([\w.-]+)/g)].map(([, name]) => name.toLowerCase()),
   )
 }
 

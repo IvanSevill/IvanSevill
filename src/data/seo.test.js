@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { PERSON_JSON_LD, SITE_TITLE } from './person'
-import { FEATURED_PROJECT_SLUGS, getLocalizedProject, getProjectBySlug } from './projects'
+import snapshots from './projectSnapshots.json'
+import { featuredProjects, getLocalizedProject, getProjectBySlug, hasProjectPage } from './projects'
 import { getPageMeta, getPrerenderRoutes, renderRouteHtml } from './seo'
 
 const template = readFileSync(new URL('../../index.html', import.meta.url), 'utf8')
-const gymhub = getLocalizedProject(getProjectBySlug('gymhub'), 'es')
+const gymhub = getLocalizedProject(getProjectBySlug('gymhub'), 'es', snapshots)
 
 function jsonLd(html) {
   const match = html.match(/<script id="portfolio-json-ld" type="application\/ld\+json">([\s\S]*?)<\/script>/)
@@ -39,10 +40,10 @@ describe('page metadata', () => {
 })
 
 describe('prerendered routes', () => {
-  it('emits one file per featured project plus the 404 page, in Spanish', () => {
+  it('emits one file per project page plus the 404 page, in Spanish', () => {
     const routes = getPrerenderRoutes()
     expect(routes.map((route) => route.file)).toEqual([
-      ...FEATURED_PROJECT_SLUGS.map((slug) => `projects/${slug}/index.html`),
+      ...featuredProjects.filter((project) => hasProjectPage(project, snapshots)).map(({ slug }) => `projects/${slug}/index.html`),
       '404.html',
     ])
     expect(routes[0].meta).toEqual(getPageMeta({ project: gymhub, spanish: true }))

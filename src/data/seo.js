@@ -1,5 +1,6 @@
 import { PERSON, PERSON_JSON_LD, SITE_TITLE, SITE_URL } from './person'
-import { featuredProjects, getLocalizedProject, projectPath } from './projects'
+import { featuredProjects, getLocalizedProject, hasProjectPage, projectPath } from './projects'
+import projectSnapshots from './projectSnapshots.json'
 
 export function getPageMeta({ project, notFound = false, spanish = true } = {}) {
   if (notFound) {
@@ -79,9 +80,9 @@ export function renderRouteHtml(template, meta) {
 
 export function getPrerenderRoutes() {
   return [
-    ...featuredProjects.map((project) => ({
+    ...featuredProjects.filter((project) => hasProjectPage(project, projectSnapshots)).map((project) => ({
       file: `projects/${project.slug}/index.html`,
-      meta: getPageMeta({ project: getLocalizedProject(project, 'es'), spanish: true }),
+      meta: getPageMeta({ project: getLocalizedProject(project, 'es', projectSnapshots), spanish: true }),
     })),
     { file: '404.html', meta: getPageMeta({ notFound: true, spanish: true }) },
   ]
